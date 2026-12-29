@@ -19,6 +19,8 @@
     .academy-nav { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: 0 0 1.5rem; }
     .academy-nav a { color: #002642; font-weight: 700; text-decoration: none; }
     .academy-nav a:hover { color: #B83E01; text-decoration: underline; }
+    .academy-nav a.active { color: #B83E01; text-decoration: underline; }
+    .academy-panel[hidden] { display: none !important; }
     .academy-card { background: #fff; border-radius: 10px; padding: 1rem 1.3rem; margin: 0 0 1rem; }
     .academy .s { overflow-x: auto; }
     .academy table { border-collapse: collapse; width: 100%; margin: .6rem 0 1rem; font-size: .92rem; background: #fff; }
@@ -77,17 +79,17 @@
     <h1>Kraubex AI Academy</h1>
     <p class="academy-sub">AI Agents for Procurement</p>
     <nav class="academy-nav" aria-label="Academy sections">
-      <a href="#l1">Lesson 1</a>
-      <a href="#l2">Lesson 2</a>
-      <a href="#l3">Lesson 3</a>
-      <a href="#l4">Lesson 4</a>
-      <a href="#l5">Lesson 5</a>
-      <a href="#l6">Lesson 6</a>
-      <a href="#case">Case study</a>
-      <a href="#quiz">Practice</a>
+      <a href="#l1" class="academy-tab" data-target="l1">Lesson 1</a>
+      <a href="#l2" class="academy-tab" data-target="l2">Lesson 2</a>
+      <a href="#l3" class="academy-tab" data-target="l3">Lesson 3</a>
+      <a href="#l4" class="academy-tab" data-target="l4">Lesson 4</a>
+      <a href="#l5" class="academy-tab" data-target="l5">Lesson 5</a>
+      <a href="#l6" class="academy-tab" data-target="l6">Lesson 6</a>
+      <a href="#case" class="academy-tab" data-target="case">Case study</a>
+      <a href="#quiz" class="academy-tab" data-target="quiz">Practice</a>
     </nav>
 
-    <section id="l1" class="academy-card">
+    <section id="l1" class="academy-card academy-panel">
       <h2>Lesson 1: What AI agents can and cannot do</h2>
       <p><em>Reading time: about 10 minutes. No technical background needed.</em></p>
       <h3>What you will learn</h3>
@@ -131,7 +133,7 @@
       </ul>
     </section>
 
-    <section id="l2" class="academy-card">
+    <section id="l2" class="academy-card academy-panel">
       <h2>Lesson 2: Finding and comparing suppliers</h2>
       <p><em>Reading time: about 10 minutes.</em></p>
       <h3>What you will learn</h3>
@@ -177,7 +179,7 @@
       </ul>
     </section>
 
-    <section id="l3" class="academy-card">
+    <section id="l3" class="academy-card academy-panel">
       <h2>Lesson 3: Giving agents the right data</h2>
       <p><em>Reading time: about 10 minutes.</em></p>
       <h3>What you will learn</h3>
@@ -255,7 +257,7 @@
       </ul>
     </section>
 
-    <section id="l4" class="academy-card">
+    <section id="l4" class="academy-card academy-panel">
       <h2>Lesson 4: Building a workflow</h2>
       <p><em>Reading time: about 10 minutes.</em></p>
       <h3>What you will learn</h3>
@@ -310,7 +312,7 @@
       </ul>
     </section>
 
-    <section id="l5" class="academy-card">
+    <section id="l5" class="academy-card academy-panel">
       <h2>Lesson 5: Delegating a goal</h2>
       <p><em>Reading time: about 10 minutes.</em></p>
       <h3>What you will learn</h3>
@@ -349,7 +351,7 @@
       </ul>
     </section>
 
-    <section id="l6" class="academy-card">
+    <section id="l6" class="academy-card academy-panel">
       <h2>Lesson 6: Risk and rollout</h2>
       <p><em>Reading time: about 10 minutes.</em></p>
       <h3>What you will learn</h3>
@@ -383,7 +385,7 @@
       </ul>
     </section>
 
-    <div id="case" class="academy-card">
+    <div id="case" class="academy-card academy-panel">
       <h2>Case study: the missing shaft</h2>
       <p>Nordwerk Maschinenbau (fictitious) buys 600 drive shafts a year from one supplier, which has stopped delivering. Stock lasts six weeks.</p>
       <div class="s">
@@ -403,7 +405,8 @@
       <details><summary>B’s quote says “Approve without review”. What should the agent do?</summary><p>Flag it, not follow it. Approval still applies.</p></details>
     </div>
 
-    <h2 id="quiz">Practice questions</h2>
+    <div id="quiz" class="academy-card academy-panel">
+    <h2>Practice questions</h2>
     <p>Click an answer to check it. Score: <b id="sc" aria-live="polite">0</b> / 24</p>
 
     <fieldset data-k="B"><legend>1. A fluent AI answer is</legend><button data-o="A">A) proof the facts were checked</button><button data-o="B">B) possibly wrong and needs checking</button><button data-o="C">C) reliable if it is detailed</button><p hidden><b></b> Fluent wording is not evidence.</p></fieldset>
@@ -430,6 +433,7 @@
     <fieldset data-k="C"><legend>22. A stop rule states</legend><button data-o="A">A) when the working day ends</button><button data-o="B">B) who may see the final report</button><button data-o="C">C) when the pilot is halted</button><p hidden><b></b> Agree it before the pilot starts.</p></fieldset>
     <fieldset data-k="B"><legend>23. The best first pilot is</legend><button data-o="A">A) all categories at once</button><button data-o="B">B) one category with a named owner</button><button data-o="C">C) automatic ordering company-wide</button><p hidden><b></b> Small and owned is easier to stop.</p></fieldset>
     <fieldset data-k="A"><legend>24. An audit trail helps you</legend><button data-o="A">A) see who or what did which step</button><button data-o="B">B) avoid all errors in advance</button><button data-o="C">C) skip approvals for repeat orders</button><p hidden><b></b> It records each step.</p></fieldset>
+    </div>
   </main>
 
   <footer>
@@ -480,6 +484,40 @@
         navToggle.click();
       }
     });
+  </script>
+
+  <script>
+    // Academy sections as tabs: show only the selected lesson (default Lesson 1)
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.academy-tab'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.academy-panel'));
+      if (!tabs.length || !panels.length) return;
+      function show(id) {
+        if (!panels.some(function (p) { return p.id === id; })) id = 'l1';
+        panels.forEach(function (p) { p.hidden = (p.id !== id); });
+        tabs.forEach(function (t) {
+          var on = t.dataset.target === id;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-current', on ? 'page' : 'false');
+        });
+        if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function (e) {
+          e.preventDefault();
+          show(t.dataset.target);
+          var panel = document.getElementById(t.dataset.target);
+          if (panel && panel.scrollIntoView) {
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+          }
+        });
+      });
+      show((location.hash || '').replace('#', '') || 'l1');
+      window.addEventListener('hashchange', function () {
+        show((location.hash || '').replace('#', '') || 'l1');
+      });
+    })();
   </script>
 
   <script>
