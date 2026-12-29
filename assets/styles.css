@@ -610,19 +610,20 @@ footer {
   height: 68px;
   margin: 0 auto 1.1rem;
   border-radius: 20px;
-  background: linear-gradient(135deg, #c4652d 0%, #b83e01 100%);
-  color: #fff;
+  background: #F5F3EB;
+  border: 1px solid #E3E1D6;
+  color: #b83e01;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.65rem;
-  box-shadow: 0 10px 24px rgba(184, 62, 1, 0.28);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .feature-card:hover .usp-icon {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(184, 62, 1, 0.35);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
 }
 
 .usp-icon i { line-height: 1; }
