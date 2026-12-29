@@ -538,10 +538,7 @@
         if (i === 0) {
           prev.disabled = true;
         } else {
-          prev.setAttribute('aria-label', 'Previous: ' + panelTitle(panels[i - 1]));
-          var ps = document.createElement('small');
-          ps.textContent = panelTitle(panels[i - 1]);
-          prev.appendChild(ps);
+          prev.setAttribute('aria-label', 'Previous');
           prev.addEventListener('click', function () { goTo(i - 1); });
         }
         var next = document.createElement('button');
@@ -551,10 +548,7 @@
         if (i === panels.length - 1) {
           next.disabled = true;
         } else {
-          next.setAttribute('aria-label', 'Next: ' + panelTitle(panels[i + 1]));
-          var ns = document.createElement('small');
-          ns.textContent = panelTitle(panels[i + 1]);
-          next.appendChild(ns);
+          next.setAttribute('aria-label', 'Next');
           next.addEventListener('click', function () { goTo(i + 1); });
         }
         pager.appendChild(prev);
