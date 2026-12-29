@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Kraubex AI – Your Multi Agent Procurement System</title>
+  <meta name="description" content="Kraubex AI is a multi-agent procurement system for small and medium-sized businesses. AI agents find suppliers, compare prices, manage contracts and run workflows, with humans approving the key decisions." />
   <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@300;400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
@@ -24,6 +25,66 @@
   <meta name="twitter:image" content="https://www.kraubex.de/assets/kraubex-logo.png" />
 
   <link rel="stylesheet" href="assets/styles.css?v=4" />
+  <style>
+    /* New homepage sections (kx-) — scoped additions only */
+    .kx-sec { padding: 4rem 1rem; }
+    .kx-sec.kx-alt { background: #efe9dc; }
+    .kx-wrap { max-width: 1100px; margin: 0 auto; }
+    .kx-head { max-width: 680px; margin: 0 auto 2.5rem; text-align: center; }
+    .kx-head h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); color: #2c3e50; margin-bottom: .6rem; }
+    .kx-head p { color: #5d6b78; font-size: 1.05rem; }
+    .kx-hero-eyebrow { display: inline-block; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b83e01; margin-bottom: .8rem; }
+    .kx-hero-cta { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; }
+    .kx-hero-chips { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; justify-content: center; margin: 1rem 0 0; padding: 0; list-style: none; font-size: .95rem; color: #5a5a55; }
+    .kx-hero-chips i { color: #1e9e70; margin-right: .35rem; }
+    .kx-steps-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 2.5rem; align-items: center; }
+    .kx-step { display: flex; gap: 1rem; margin-bottom: 1.25rem; text-align: left; }
+    .kx-step b { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #002642; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Inria Serif', Georgia, serif; font-size: 1rem; }
+    .kx-step h3 { font-size: 1.15rem; margin-bottom: .25rem; color: #2c3e50; }
+    .kx-step p { margin: 0; color: #5a5a55; font-size: .98rem; line-height: 1.45; }
+    .kx-flow { background: #fff; border: 1px solid #e3dfd3; border-radius: 18px; padding: 1.4rem; box-shadow: 0 14px 40px rgba(0,0,0,.08); max-width: 480px; margin: 0 auto; text-align: left; width: 100%; box-sizing: border-box; }
+    .kx-flow small { display: block; color: #6b7280; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .75rem; }
+    .kx-node { display: flex; align-items: center; gap: .75rem; background: #efe9dc; border-radius: 10px; padding: .6rem .9rem; font-size: .95rem; font-weight: 500; color: #002642; line-height: 1.25; }
+    .kx-node .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--c, #b83e01); }
+    .kx-node em { margin-left: auto; font-style: normal; font-size: .72rem; color: #6b7280; font-weight: 400; }
+    .kx-link { width: 2px; height: 14px; background: #e3dfd3; margin: 0 0 0 1.2rem; }
+    .kx-cards { display: grid; gap: 1.2rem; }
+    .kx-c3 { grid-template-columns: repeat(3, 1fr); }
+    .kx-c4 { grid-template-columns: repeat(4, 1fr); }
+    .kx-card { background: #fff; border: 1px solid #e3dfd3; border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+    .kx-card h3 { font-size: 1.12rem; margin: .7rem 0 .4rem; color: #002642; line-height: 1.25; }
+    .kx-card p { margin: 0; color: #5a5a55; font-size: .95rem; line-height: 1.5; }
+    .kx-ico { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(184, 62, 1, .1); color: #b83e01; font-size: 1.25rem; }
+    .kx-vs { margin-top: 1.4rem; background: #002642; color: #f3f0e6; border-radius: 14px; padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .kx-vs strong { font-family: 'Inria Serif', Georgia, serif; font-size: 1.15rem; color: #fff; }
+    .kx-vs span { flex: 1; min-width: 220px; font-size: .95rem; }
+    .kx-uc h3 { font-size: 1.08rem; margin: 0 0 .35rem; color: #002642; }
+    .kx-uc p { color: #5a5a55; margin: 0; font-size: .95rem; }
+    .kx-note { font-size: .85rem; color: #6b7280; margin-top: 1rem; text-align: center; }
+    .kx-trust { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+    .kx-trust div { text-align: center; padding: 1.2rem .75rem; background: #fff; border: 1px solid #e3dfd3; border-radius: 14px; }
+    .kx-trust i { font-size: 1.5rem; color: #b83e01; margin-bottom: .5rem; display: block; }
+    .kx-trust b { display: block; font-size: .95rem; color: #002642; }
+    .kx-trust span { font-size: .85rem; color: #5a5a55; }
+    .kx-band { background: linear-gradient(135deg, #002642, #0e2236); color: #f3f0e6; text-align: center; padding: 3.2rem 1.25rem; border-radius: 16px; }
+    .kx-band h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .kx-band p { color: #c9d4df; max-width: 56ch; margin: .75rem auto 1.5rem; }
+    .kx-band .kx-cta-row { display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap; }
+    .kx-btn-light { background: #fff; color: #b83e01; border: 2px solid #fff; }
+    .kx-btn-light:hover { background: #f5f1e8; color: #b83e01; }
+    .kx-btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.5); }
+    .kx-btn-outline:hover { background: rgba(255,255,255,.12); color: #fff; }
+    @media (max-width: 960px) {
+      .kx-steps-grid { grid-template-columns: 1fr; }
+      .kx-c4 { grid-template-columns: repeat(2, 1fr); }
+      .kx-c3 { grid-template-columns: repeat(2, 1fr); }
+      .kx-trust { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .kx-sec { padding: 3rem 1rem; }
+      .kx-c3, .kx-c4, .kx-trust { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
@@ -72,6 +133,7 @@
 
   <main>
     <section class="hero" aria-labelledby="hero-heading">
+      <span class="kx-hero-eyebrow">Multi-agent procurement for SMEs</span>
       <h1 id="hero-heading">Welcome to <span style="color: #c4652d;">Kraubex AI</span> - Your Multi Agent Procurement System</h1>
 
       <p>
@@ -81,6 +143,16 @@
         Fabric and a dedicated AI Engine, KraubexAI supports better decisions, reduces risks, and saves you time,
         money, and energy at every step of procurement.
       </p>
+
+      <div class="kx-hero-cta">
+        <a href="product/" class="btn btn-primary">Try Kraubex free <i class="fas fa-arrow-right"></i></a>
+        <a href="https://calendly.com/venugopal-achhe/kraubexai-demo" class="btn btn-secondary" target="_blank" rel="noopener"><i class="far fa-calendar"></i> Book a demo</a>
+      </div>
+      <ul class="kx-hero-chips">
+        <li><i class="fas fa-check-circle"></i>Humans in the loop</li>
+        <li><i class="fas fa-check-circle"></i>GDPR and EU AI Act aligned</li>
+        <li><i class="fas fa-check-circle"></i>Model agnostic</li>
+      </ul>
 
       <div class="features">
         <h2 style="font-size: 1.5rem; font-weight: 700; text-align: center; color: #2c3e50;">Benefits of Usage</h2>
@@ -137,6 +209,103 @@
       </div>
     </section>
   </main>
+
+  <!-- HOW KRAUBEX WORKS (3 steps) -->
+  <section class="kx-sec" aria-labelledby="kx-how">
+    <div class="kx-wrap">
+      <div class="kx-head">
+        <h2 id="kx-how">How Kraubex works</h2>
+        <p>From connected data to approved decisions in three simple steps.</p>
+      </div>
+      <div class="kx-steps-grid">
+        <div>
+          <div class="kx-step"><b>1</b><div><h3>Connect your data</h3><p>You decide which data sources your agents may access. Nothing else is touched.</p></div></div>
+          <div class="kx-step"><b>2</b><div><h3>Let agents work</h3><p>Give an agent a goal, or build a workflow with predefined steps, agents and approvals.</p></div></div>
+          <div class="kx-step"><b>3</b><div><h3>Approve and trace</h3><p>People approve the critical steps, and every result stays traceable in the knowledge graph.</p></div></div>
+        </div>
+        <div class="kx-flow" aria-label="Example procurement workflow">
+          <small>Example workflow</small>
+          <div class="kx-node" style="--c:#1e9e70"><span class="dot"></span>New procurement request<em>Trigger</em></div><div class="kx-link"></div>
+          <div class="kx-node" style="--c:#b83e01"><span class="dot"></span>Supplier Matching Agent<em>Agent</em></div><div class="kx-link"></div>
+          <div class="kx-node" style="--c:#b83e01"><span class="dot"></span>Risk and Compliance Agent<em>Agent</em></div><div class="kx-link"></div>
+          <div class="kx-node" style="--c:#f99e2b"><span class="dot"></span>Risk score acceptable?<em>Condition</em></div><div class="kx-link"></div>
+          <div class="kx-node" style="--c:#cf5580"><span class="dot"></span>Buyer approves<em>Human</em></div><div class="kx-link"></div>
+          <div class="kx-node" style="--c:#3b86d8"><span class="dot"></span>Issue purchase order<em>Action</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section class="kx-sec kx-alt" aria-labelledby="kx-mods">
+    <div class="kx-wrap">
+      <div class="kx-head">
+        <h2 id="kx-mods">Everything procurement needs in one workspace</h2>
+        <p>Connected modules, from suppliers to agents to knowledge.</p>
+      </div>
+      <div class="kx-cards kx-c4">
+        <article class="kx-card"><div class="kx-ico"><i class="fas fa-handshake"></i></div><h3>Supplier Arena</h3><p>Diversify your suppliers and manage supplier data and collaboration in one place.</p></article>
+        <article class="kx-card"><div class="kx-ico"><i class="fas fa-users-gear"></i></div><h3>AI Workforce</h3><p>A factory for AI agents, grouped by procurement skill.</p></article>
+        <article class="kx-card"><div class="kx-ico"><i class="fas fa-diagram-project"></i></div><h3>Agentic Workflow</h3><p>Workflows with predefined steps, one or many agents and humans in the loop.</p></article>
+        <article class="kx-card"><div class="kx-ico"><i class="fas fa-bullseye"></i></div><h3>Agent Tasks</h3><p>Give an agent a goal. It decides which data and actions it needs.</p></article>
+        <article class="kx-card"><div class="kx-ico"><i class="fas fa-plug"></i></div><h3>Connect</h3><p>Control exactly which data sources your agents can access.</p></article>
+        <article class="kx-card"><div class="kx-ico"><i class="fas fa-share-nodes"></i></div><h3>Knowledge</h3><p>The fabric between agents and Connect. Visualize knowledge graphs and the data used.</p></article>
+        <article class="kx-card"><div class="kx-ico"><i class="fas fa-comments"></i></div><h3>Chat</h3><p>Quick questions and answers about your procurement data.</p></article>
+        <article class="kx-card"><div class="kx-ico"><i class="fas fa-shield-halved"></i></div><h3>Human in the loop</h3><p>Approvals and guardrails at every critical step.</p></article>
+      </div>
+      <div class="kx-vs"><strong>Workflows or tasks?</strong><span>Workflows follow a defined path every time. Tasks are goal-driven: the agent works out its own data sources and actions.</span></div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="kx-sec" aria-labelledby="kx-uc">
+    <div class="kx-wrap">
+      <div class="kx-head">
+        <h2 id="kx-uc">Built for the way SMEs buy</h2>
+        <p>Example scenarios from different industries.</p>
+      </div>
+      <div class="kx-cards kx-c3">
+        <article class="kx-card kx-uc"><h3>Manufacturing</h3><p>A supplier raises prices by 8%. The agent finds alternatives and shows the budget impact.</p></article>
+        <article class="kx-card kx-uc"><h3>Construction</h3><p>Compare subcontractor and material quotes in minutes, with the project manager approving the choice.</p></article>
+        <article class="kx-card kx-uc"><h3>Wholesale</h3><p>Reorder suggestions based on stock and demand, with one-click human approval.</p></article>
+        <article class="kx-card kx-uc"><h3>Logistics</h3><p>Source and compare carriers by cost, reliability and past performance.</p></article>
+        <article class="kx-card kx-uc"><h3>Healthcare</h3><p>Order medical supplies with approval steps and a full audit trail.</p></article>
+        <article class="kx-card kx-uc"><h3>Pharma</h3><p>Monitor supplier certificates and audit documents, and get warned before they expire.</p></article>
+      </div>
+      <p class="kx-note">Scenarios are illustrative examples, not customer results.</p>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="kx-sec kx-alt" aria-labelledby="kx-tr">
+    <div class="kx-wrap">
+      <div class="kx-head">
+        <h2 id="kx-tr">Control, transparency and compliance</h2>
+        <p>Procurement data is sensitive. Kraubex AI is designed so you stay in control.</p>
+      </div>
+      <div class="kx-trust">
+        <div><i class="fas fa-user-check"></i><b>Human in the loop</b><span>People approve key steps</span></div>
+        <div><i class="fas fa-database"></i><b>Your data, your rules</b><span>You choose the data sources</span></div>
+        <div><i class="fas fa-magnifying-glass-chart"></i><b>Traceable</b><span>See which data was used</span></div>
+        <div><i class="fas fa-scale-balanced"></i><b>GDPR and EU AI Act</b><span>Designed in line with both</span></div>
+        <div><i class="fas fa-arrows-rotate"></i><b>Model agnostic</b><span>No single AI provider lock-in</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="kx-sec" aria-labelledby="kx-cta">
+    <div class="kx-wrap">
+      <div class="kx-band">
+        <h2 id="kx-cta">See it with your own supplier data</h2>
+        <p>Start free, or book a 30-minute walkthrough and we will show you how agents handle your procurement tasks.</p>
+        <div class="kx-cta-row">
+          <a href="product/" class="btn kx-btn-light">Try Kraubex free</a>
+          <a href="https://calendly.com/venugopal-achhe/kraubexai-demo" class="btn kx-btn-outline" target="_blank" rel="noopener">Book a demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- FAQ SECTION -->
   <section class="faq-section" aria-label="Frequently Asked Questions">
