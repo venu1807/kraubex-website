@@ -84,7 +84,9 @@
 
       <div class="features">
         <h2 style="font-size: 1.5rem; font-weight: 700; text-align: center; color: #2c3e50;">Benefits of Usage</h2>
-        <div class="features-grid">
+        <div class="benefits-carousel" id="benefitsCarousel" aria-roledescription="carousel" aria-label="Benefits of Usage">
+          <div class="benefits-stage">
+            <div class="benefits-ring" id="benefitsRing">
           <div class="feature-card" style="text-align: center; padding: 2rem;">
             <div class="usp-icon"><i class="fas fa-network-wired"></i></div>
             <h3>Drive Significant Cost Savings with Kraubex Knowledge Fabric</h3>
@@ -101,6 +103,13 @@
             <div class="usp-icon"><i class="fas fa-database"></i></div>
             <h3>Accelerate Procurement Cycles through Kraubex AI Engine</h3>
             <p>Save time — the AI Engine compresses every step of the buying journey, getting you from need to decision in days, not weeks.</p>
+          </div>
+            </div>
+          </div>
+          <div class="benefits-controls">
+            <button type="button" class="benefits-nav" id="benefitsPrev" aria-label="Previous benefit">‹</button>
+            <div class="benefits-dots" id="benefitsDots" role="tablist" aria-label="Choose benefit"></div>
+            <button type="button" class="benefits-nav" id="benefitsNext" aria-label="Next benefit">›</button>
           </div>
         </div>
       </div>
@@ -280,6 +289,61 @@
         }
       });
     });
+  </script>
+
+  <script>
+    // Benefits of Usage — 3D circular carousel
+    (function(){
+      var ring = document.getElementById('benefitsRing');
+      var carousel = document.getElementById('benefitsCarousel');
+      if(!ring || !carousel) return;
+      var cards = Array.prototype.slice.call(ring.querySelectorAll('.feature-card'));
+      var dotsWrap = document.getElementById('benefitsDots');
+      var active = 0, timer = null;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function isStatic(){
+        return reduce || (window.matchMedia && window.matchMedia('(max-width: 900px)').matches);
+      }
+      cards.forEach(function(c, i){ c.style.setProperty('--i', i); });
+      cards.forEach(function(c, i){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'benefits-dot'; b.setAttribute('role', 'tab');
+        b.setAttribute('aria-label', 'Benefit ' + (i + 1));
+        b.addEventListener('click', function(){ go(i); });
+        if(dotsWrap) dotsWrap.appendChild(b);
+      });
+      function render(){
+        cards.forEach(function(c, i){ c.classList.toggle('is-active', i === active); });
+        ring.style.transform = 'rotateY(' + (-active * 120) + 'deg)';
+        if(dotsWrap){
+          Array.prototype.forEach.call(dotsWrap.children, function(d, i){
+            d.classList.toggle('is-active', i === active);
+            d.setAttribute('aria-selected', i === active ? 'true' : 'false');
+          });
+        }
+      }
+      function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+      function start(){ stop(); if(!isStatic()) timer = setInterval(function(){ go(active + 1, true); }, 6000); }
+      function go(i, keep){
+        active = ((i % cards.length) + cards.length) % cards.length;
+        render();
+        if(!keep) start();
+      }
+      var prev = document.getElementById('benefitsPrev');
+      var next = document.getElementById('benefitsNext');
+      if(prev) prev.addEventListener('click', function(){ go(active - 1); });
+      if(next) next.addEventListener('click', function(){ go(active + 1); });
+      carousel.addEventListener('mouseenter', stop);
+      carousel.addEventListener('mouseleave', start);
+      carousel.addEventListener('focusin', stop);
+      carousel.addEventListener('focusout', start);
+      carousel.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowRight'){ go(active + 1); e.preventDefault(); }
+        else if(e.key === 'ArrowLeft'){ go(active - 1); e.preventDefault(); }
+      });
+      window.addEventListener('resize', function(){ if(isStatic()) stop(); else if(!timer) start(); });
+      render(); start();
+    })();
   </script>
 
 </body>

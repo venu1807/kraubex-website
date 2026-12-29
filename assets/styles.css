@@ -626,3 +626,25 @@ footer {
 }
 
 .usp-icon i { line-height: 1; }
+
+/* Benefits of Usage — 3D circular carousel */
+.benefits-carousel { position: relative; margin-top: 2rem; }
+.benefits-stage { position: relative; height: 360px; perspective: 1400px; overflow: hidden; }
+.benefits-ring { position: absolute; left: 50%; top: 0; width: 360px; height: 100%; margin-left: -180px; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.22,.61,.36,1); }
+.benefits-ring .feature-card { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; backface-visibility: hidden; opacity: .35; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: opacity .5s ease, box-shadow .5s ease; transform: rotateY(calc(var(--i,0) * 120deg)) translateZ(320px); }
+.benefits-ring .feature-card.is-active { opacity: 1; pointer-events: auto; box-shadow: 0 18px 44px rgba(0,0,0,0.14); }
+.benefits-ring .feature-card .usp-icon { flex-shrink: 0; }
+.benefits-ring .feature-card h3 { font-size: 1.1rem; margin: 0 0 10px; }
+.benefits-ring .feature-card p { font-size: 0.95rem; line-height: 1.45; margin: 0; }
+.benefits-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; }
+.benefits-nav { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #E3E1D6; background: #fff; color: #b83e01; font-size: 1.4rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 0 3px; transition: background .2s, border-color .2s, transform .2s; font-family: inherit; }
+.benefits-nav:hover { background: #F7F2E8; border-color: #b83e01; transform: translateY(-1px); }
+.benefits-dots { display: flex; gap: 8px; align-items: center; }
+.benefits-dot { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: #d6d0c3; cursor: pointer; transition: background .2s, width .2s; }
+.benefits-dot.is-active { background: #b83e01; width: 24px; border-radius: 6px; }
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .benefits-stage { height: auto; perspective: none; overflow: visible; }
+  .benefits-ring { position: static; width: auto; height: auto; margin: 0; transform: none !important; transform-style: flat; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+  .benefits-ring .feature-card { position: static; opacity: 1 !important; pointer-events: auto; transform: none !important; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  .benefits-controls { display: none; }
+}
