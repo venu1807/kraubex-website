@@ -21,6 +21,15 @@
     .academy-nav a:hover { color: #B83E01; text-decoration: underline; }
     .academy-nav a.active { color: #B83E01; text-decoration: underline; }
     .academy-panel[hidden] { display: none !important; }
+    .academy-pager { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #e6e1d5; }
+    .academy-pager-btn { display: flex; flex-direction: column; gap: .15rem; padding: .55rem .85rem; border: 1px solid #d5d0c3; border-radius: 8px; background: #faf8f2; color: #002642; font: 500 .9rem Roboto, Arial, sans-serif; cursor: pointer; max-width: 48%; }
+    .academy-pager-btn:hover:not(:disabled) { border-color: #B83E01; color: #B83E01; }
+    .academy-pager-btn.next { text-align: right; margin-left: auto; }
+    .academy-pager-dir { display: flex; align-items: center; gap: .35rem; font-weight: 700; }
+    .academy-pager-btn.next .academy-pager-dir { justify-content: flex-end; }
+    .academy-pager-btn small { font-size: .75rem; color: #6b7280; font-weight: 400; max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .academy-pager-btn.next small { align-self: flex-end; }
+    .academy-pager-btn:disabled { opacity: .4; cursor: default; }
     .academy-card { background: #fff; border-radius: 10px; padding: 1rem 1.3rem; margin: 0 0 1rem; }
     .academy .s { overflow-x: auto; }
     .academy table { border-collapse: collapse; width: 100%; margin: .6rem 0 1rem; font-size: .92rem; background: #fff; }
@@ -492,6 +501,16 @@
       var tabs = Array.prototype.slice.call(document.querySelectorAll('.academy-tab'));
       var panels = Array.prototype.slice.call(document.querySelectorAll('.academy-panel'));
       if (!tabs.length || !panels.length) return;
+      function panelTitle(p) {
+        var h = p.querySelector('h2');
+        return h ? h.textContent.trim() : p.id;
+      }
+      function scrollToPanel(panel) {
+        if (panel && panel.scrollIntoView) {
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
       function show(id) {
         if (!panels.some(function (p) { return p.id === id; })) id = 'l1';
         panels.forEach(function (p) { p.hidden = (p.id !== id); });
@@ -502,15 +521,52 @@
         });
         if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
       }
+      function goTo(idx) {
+        var panel = panels[idx];
+        if (!panel) return;
+        show(panel.id);
+        scrollToPanel(panel);
+      }
+      // Previous / Next pager at the bottom of every lesson and section
+      panels.forEach(function (p, i) {
+        var pager = document.createElement('div');
+        pager.className = 'academy-pager';
+        var prev = document.createElement('button');
+        prev.type = 'button';
+        prev.className = 'academy-pager-btn prev';
+        prev.innerHTML = '<span class="academy-pager-dir"><span aria-hidden="true">←</span> Previous</span>';
+        if (i === 0) {
+          prev.disabled = true;
+        } else {
+          prev.setAttribute('aria-label', 'Previous: ' + panelTitle(panels[i - 1]));
+          var ps = document.createElement('small');
+          ps.textContent = panelTitle(panels[i - 1]);
+          prev.appendChild(ps);
+          prev.addEventListener('click', function () { goTo(i - 1); });
+        }
+        var next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'academy-pager-btn next';
+        next.innerHTML = '<span class="academy-pager-dir">Next <span aria-hidden="true">→</span></span>';
+        if (i === panels.length - 1) {
+          next.disabled = true;
+        } else {
+          next.setAttribute('aria-label', 'Next: ' + panelTitle(panels[i + 1]));
+          var ns = document.createElement('small');
+          ns.textContent = panelTitle(panels[i + 1]);
+          next.appendChild(ns);
+          next.addEventListener('click', function () { goTo(i + 1); });
+        }
+        pager.appendChild(prev);
+        pager.appendChild(next);
+        p.appendChild(pager);
+      });
       tabs.forEach(function (t) {
         t.addEventListener('click', function (e) {
           e.preventDefault();
-          show(t.dataset.target);
-          var panel = document.getElementById(t.dataset.target);
-          if (panel && panel.scrollIntoView) {
-            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-          }
+          var id = t.dataset.target;
+          show(id);
+          scrollToPanel(document.getElementById(id));
         });
       });
       show((location.hash || '').replace('#', '') || 'l1');
