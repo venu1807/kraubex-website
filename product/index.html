@@ -502,6 +502,41 @@
   .agent-map-skills{display:flex; flex-wrap:wrap; gap:6px; padding-left:4px;}
   .agent-map-skill{display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border-radius:8px; background:var(--bg); border:1px solid var(--border); font-size:12px; color:var(--subhead); cursor:pointer; transition:border-color .15s, background .15s;}
   .agent-map-skill:hover{border-color:var(--headline); background:#FCEBEB;}
+  .ch-wrap{--ch-spend:#3b86d8;--ch-sup:#1e9e70;--ch-sav:#f99e2b;--ch-con:#173451;--ch-p2p:#b63e00;--ch-risk:#cf5580;}
+  .ch-head h2{font-size:18px; font-weight:700; color:var(--headline); margin:0 0 2px;}
+  .ch-head p{font-size:13px; color:var(--text-muted); margin:0 0 14px; max-width:820px;}
+  .ch-chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;}
+  .ch-chip{border:1px solid var(--border); background:var(--card); color:var(--subhead); border-radius:99px; padding:5px 14px; font:inherit; font-size:13px; cursor:pointer; display:inline-flex; gap:7px; align-items:center;}
+  .ch-chip i{width:8px; height:8px; border-radius:50%; background:var(--c,var(--text-muted)); display:inline-block;}
+  .ch-chip[aria-pressed="true"]{background:var(--subhead); color:var(--bg); border-color:var(--subhead);}
+  .ch-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(210px,1fr)); gap:14px;}
+  .ch-card{background:var(--card); border:1px solid var(--border); border-top:3px solid var(--c); border-radius:10px; padding:12px; text-align:left; font:inherit; color:inherit; cursor:pointer; display:flex; flex-direction:column; gap:6px; transition:transform .15s, border-color .15s;}
+  .ch-card:hover{transform:translateY(-2px); border-color:var(--c);}
+  .ch-card svg{width:100%; height:64px; color:var(--c); display:block;}
+  .ch-card b{font:700 16px/1.25 inherit; color:var(--subhead);}
+  .ch-card .ch-q{font-size:12px; color:var(--text-muted); line-height:1.35;}
+  .ch-card .ch-cat{font-size:10.5px; font-weight:700; letter-spacing:.02em; color:var(--c); text-transform:uppercase;}
+  .ch-overlay{position:fixed; inset:0; background:rgba(0,20,35,.55); z-index:96; display:none; align-items:center; justify-content:center; padding:16px;}
+  .ch-overlay.show{display:flex;}
+  .ch-modal{background:var(--card); border-radius:14px; width:min(860px,100%); max-height:92vh; overflow:auto; padding:20px; border-top:4px solid var(--c,var(--headline)); box-shadow:0 24px 60px rgba(0,0,0,.3);}
+  .ch-mh{display:flex; justify-content:space-between; gap:12px; align-items:flex-start;}
+  .ch-mh h2{font-size:24px; font-weight:700; color:var(--subhead); margin:0;}
+  .ch-mh p{margin:4px 0 0; color:var(--text-muted); font-size:13px;}
+  .ch-zoom{display:flex; gap:10px; align-items:center; margin:14px 0 8px; color:var(--text-muted); font-size:13px;}
+  .ch-zoom .btn{padding:4px 12px; font-size:13px;}
+  .ch-chart{overflow:auto; border:1px solid var(--border); border-radius:10px; background:var(--bg); color:var(--c,var(--headline)); max-height:min(58vh,520px);}
+  .ch-chart svg{display:block; width:100%; transition:width .15s;}
+  #chTable{width:100%; border-collapse:collapse; font-size:13px; margin-top:12px;}
+  #chTable caption{text-align:left; color:var(--text-muted); padding-bottom:4px; font-size:12px;}
+  #chTable td{padding:5px 8px; border-bottom:1px solid var(--border); text-align:left;}
+  #chTable td+td{text-align:right; font-variant-numeric:tabular-nums;}
+  .ch-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+  .ch-status{min-height:1.4em; margin:8px 0 0; color:var(--text-muted); font-size:13px;}
+  .ch-prompt{margin-top:8px; display:flex; flex-direction:column; gap:8px; align-items:flex-start;}
+  .ch-prompt[hidden]{display:none;}
+  .ch-prompt label{color:var(--text-muted); font-size:13px;}
+  #chPromptText{width:100%; font:inherit; font-size:13.5px; color:var(--subhead); background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px; resize:vertical;}
+  @media (max-width:520px){ .ch-mh{flex-direction:column;} }
   .usage-bar{width:80px; height:7px; border-radius:4px; background:var(--bg); overflow:hidden; margin:0 auto;}
   .usage-bar-fill{height:100%; background:#27500A; border-radius:4px;}
   .usage-bar-fill.near{background:#EF9F27;}
@@ -1522,6 +1557,40 @@
   </div>
 </div>
 
+<div class="ch-overlay" id="chartOverlay" onclick="if(event.target===this) KX_CHARTS.close()">
+  <div class="ch-modal" id="chartModal" role="dialog" aria-modal="true" aria-labelledby="chTitle">
+    <div class="ch-mh">
+      <div>
+        <h2 id="chTitle"></h2>
+        <p id="chQuestion"></p>
+      </div>
+      <button class="wf-close" id="chCloseBtn" onclick="KX_CHARTS.close()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="ch-zoom">
+      <button class="btn btn-ghost" onclick="KX_CHARTS.zoom(-1)" aria-label="Zoom out">−</button>
+      <span id="chZoomLabel">100%</span>
+      <button class="btn btn-ghost" onclick="KX_CHARTS.zoom(1)" aria-label="Zoom in">+</button>
+      <span>Scroll inside the chart when zoomed in.</span>
+    </div>
+    <div class="ch-chart" id="chChart"></div>
+    <table id="chTable"></table>
+    <div class="ch-actions">
+      <button class="btn btn-primary" onclick="KX_CHARTS.togglePrompt()">Use prompt</button>
+      <button class="btn btn-ghost" onclick="KX_CHARTS.share()">Share</button>
+      <button class="btn btn-ghost" onclick="KX_CHARTS.downloadPNG()">Download PNG</button>
+      <button class="btn btn-ghost" onclick="KX_CHARTS.downloadCSV()">Download CSV</button>
+    </div>
+    <p class="ch-status" id="chStatus" role="status"></p>
+    <div class="ch-prompt" id="chPromptPanel" hidden>
+      <label for="chPromptText">Prompt for your Kraubex AI agents. Edit it, then paste it into Agent Tasks or Chat.</label>
+      <textarea id="chPromptText" rows="3"></textarea>
+      <button class="btn btn-primary" onclick="KX_CHARTS.copyPrompt()">Copy prompt</button>
+    </div>
+  </div>
+</div>
+
 <div class="ai-mode-badge" id="aiModeBadge">
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c3 2 5 6 5 10 0 2-1 4-2 5l-3 3-3-3c-1-1-2-3-2-5 0-4 2-8 5-10z"/><circle cx="12" cy="9" r="1.5" fill="currentColor" stroke="none"/><path d="M8 15l-3 1 1-3M16 15l3 1-1-3"/></svg>
   AI mode active
@@ -2353,6 +2422,10 @@ function renderAIWorkforceBody(subview){
     renderAgentMapBody(body);
     return;
   }
+  if(subview === 'charts'){
+    if(typeof KX_CHARTS !== 'undefined') KX_CHARTS.render(body);
+    return;
+  }
   if(subview.startsWith('dept-')){
     const slug = subview.replace('dept-','');
     const dept = departments.find(d=>deptSlug(d.name)===slug);
@@ -2413,6 +2486,238 @@ function renderAgentMapBody(body){
     </div>
     <div class="agent-map-grid">${cards || '<p style="font-size:13px; color:var(--text-muted);">No domains match.</p>'}</div>`;
 }
+/* ===== CHARTS: 36 standard procurement chart templates ===== */
+const KX_CHARTS = (function(){
+  const CATS = {'Spend':'spend','Suppliers':'sup','Savings':'sav','Contracts':'con','Procure to pay':'p2p','Risk and ESG':'risk'};
+  const DEPTS = {'Spend':'Finance, Procurement','Suppliers':'Procurement, Supply Chain','Savings':'Finance, Procurement','Contracts':'Legal & Contracts','Procure to pay':'Finance, Procurement','Risk and ESG':'Risk, Compliance, ESG & Sustainability'};
+  const T = [
+    ['Spend','Spend Pareto','Which 20% of suppliers hold 80%?','pareto','S1:420,S2:310,S3:240,S4:160,S5:110,S6:80,S7:50,S8:30','Spend, €k'],
+    ['Spend','Spend cube','Who buys what, from whom','heat','','Plant A,Plant B,HQ|Steel,Plastics,Packaging,Electronics,Freight,IT'],
+    ['Spend','Category treemap','Where the money really goes','tree','Raw materials:38,Packaging:22,Logistics:16,IT:11,Services:8,MRO:5','% of spend'],
+    ['Spend','Spend trend','Is spend drifting up?','line','Jan:1.8,Feb:1.9,Mar:1.85,Apr:2.0,May:2.1,Jun:2.25,Jul:2.2,Aug:2.4','Spend, €M'],
+    ['Spend','Tail spend','How many suppliers for 5% of spend?','pareto','Top 10:55,Next 40:25,Next 150:15,Tail 600:5','% of spend'],
+    ['Spend','Off-contract','How much is off-contract?','donut','On contract:68,Off contract:32','%'],
+    ['Suppliers','Scorecard radar','How a supplier really performs','radar','Quality:88,Delivery:76,Price:70,Service:82,Risk:64,ESG:58','Score, 0 to 100'],
+    ['Suppliers','OTIF','Who delivers on time, in full?','bars','Supplier A:96,Supplier B:91,Supplier C:84,Supplier D:78,Supplier E:72,Supplier F:65','OTIF, %'],
+    ['Suppliers','Supplier tiers','How many suppliers you need','tree','Transactional:134,Approved:42,Preferred:18,Strategic:6','Suppliers'],
+    ['Suppliers','Concentration','Spend riding on one supplier','donut','Top supplier:34,Second:18,Third:12,Others:36','%'],
+    ['Suppliers','Quality trend','Is quality drifting?','line','Jul:2.0,Aug:2.4,Sep:2.2,Oct:3.1,Nov:3.5,Dec:3.9','Defect rate, %'],
+    ['Suppliers','Lead time spread','How reliable are lead times?','dots','A:14:2,B:21:4,C:9:1,D:30:8,E:18:3,F:25:6,G:12:2,H:35:9','Average lead time (days)|Spread (days)'],
+    ['Savings','Savings waterfall','From baseline to realised','wf','Baseline:100,Negotiation:-6,Bundling:-4,Spec change:-3,Price rises:2','Spend index'],
+    ['Savings','Price vs volume','Real savings or lower volume?','dots','A:-8:-3,B:-2:-5,C:5:-4,D:12:-6,E:-10:2,F:3:4,G:8:1,H:-5:-7','Volume change, %|Price change, %'],
+    ['Savings','Savings pipeline','What is still to be won?','bars','Idea:420,Validated:310,Negotiating:190,Contracted:120,Realised:80','€k'],
+    ['Savings','Realised vs plan','Did the savings land?','line','Q1:60,Q2:130,Q3:210,Q4:290','Cumulative savings, €k (plan: 320)'],
+    ['Savings','Cost avoidance','Increases you pushed back','bars','Supplier A:48,Supplier B:36,Supplier C:29,Supplier D:22,Supplier E:15','€k avoided'],
+    ['Savings','Should-cost vs quote','Quote against should-cost','rows','Part 101:12,Part 102:4,Part 103:2,Part 104:19,Part 105:7','% above should-cost'],
+    ['Contracts','Renewal timeline','What renews in 90 days','tl','Contract A:12,Contract B:28,Contract C:41,Contract D:63,Contract E:85','Days until renewal'],
+    ['Contracts','Contract coverage','Share of spend under contract','gauge','Spend under contract:74','%'],
+    ['Contracts','Expiry heatmap','Which months are crowded','heat','','2027,2028|Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec'],
+    ['Contracts','Index vs price','Is the increase justified?','line','Jan:100,Feb:102,Mar:101,Apr:104,May:108,Jun:112','Supplier price index'],
+    ['Contracts','Terms compliance','Who pays on our terms?','rows','Supplier A:92,Supplier B:85,Supplier C:71,Supplier D:64,Supplier E:48','% paid on terms'],
+    ['Contracts','Contract status','Value by contract status','donut','Active:58,Expiring soon:14,Expired:9,Draft:19','%'],
+    ['Procure to pay','PO cycle time','How long a PO really takes','bars','Request:0.6,Approval:2.1,PO issued:0.5,Confirmed:1.2,Delivered:4.8','Days per step'],
+    ['Procure to pay','Match rate','Invoices matched first time','gauge','Matched first time:87','%'],
+    ['Procure to pay','Late PO ageing','How late, and how many','bars','0-7 days:42,8-14 days:28,15-30 days:17,31-60 days:9,60+ days:4','Open POs'],
+    ['Procure to pay','Duplicate flags','Likely duplicate invoices','rows','Supplier A:6,Supplier B:4,Supplier C:3,Supplier D:2,Supplier E:1','Flagged invoices'],
+    ['Procure to pay','Approval time','Where approvals get stuck','tl','Dept head:1,Finance:3,Legal:6,CFO:9','Days since request'],
+    ['Procure to pay','First time right','Requests right first time','donut','Right first time:81,Corrected:14,Rejected:5','%'],
+    ['Risk and ESG','Kraljic matrix','Which strategy per category','matrix','Steel:80:85,Packaging:25:70,MRO:20:20,Chips:85:30,Freight:55:60','Supply risk|Profit impact'],
+    ['Risk and ESG','Risk heatmap','Likelihood against impact','heat','','High impact,Medium,Low|Rare,Unlikely,Possible,Likely,Almost certain'],
+    ['Risk and ESG','Single-source','Categories with one supplier','rows','Freight:310,Resin:240,Labels:90,Pallets:60','Spend, €k'],
+    ['Risk and ESG','Supplier map','Where your suppliers are','map','Germany:50:30:12,Poland:64:24:7,Italy:52:56:5,Turkey:78:60:3,China:92:44:9,Spain:32:66:4','Suppliers'],
+    ['Risk and ESG','Scope 3 hotspots','Emission hotspots by category','bars','Steel:420,Freight:260,Packaging:150,Chemicals:90,IT:40','tCO2e'],
+    ['Risk and ESG','ESG evidence','Claims backed by evidence','rows','Certified:62,Self-declared:24,No evidence:14','% of claims']];
+  const v=[.9,.62,.45,.33,.24,.17,.12,.08],f='fill="currentColor"',N='vector-effect="non-scaling-stroke"',L=`fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${N}`,F=`fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1" ${N}`,GR=`<path ${F} d="M4 16H116M4 32H116M4 48H116"/>`,TX=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--subhead)">${t}</text>`;
+  const R={
+    bars:()=>GR+[.5,.8,.35,.9,.6,.7].map((h,i)=>`<rect ${f} x="${8+i*18}" y="${58-h*48}" width="9" height="${h*48}" rx="2.5" opacity="${i==3?1:.55}"/>`).join(''),
+    pareto:()=>GR+v.map((h,i)=>`<rect ${f} x="${8+i*13}" y="${58-h*46}" width="8" height="${h*46}" rx="2" opacity=".5"/>`).join('')+`<path ${L} d="M12 22Q40 12 66 10T112 6"/><circle cx="112" cy="6" r="2" ${f}/>`,
+    line:()=>GR+`<path d="M4 48 18 40 34 44 50 28 66 32 84 16 116 10V60H4Z" ${f} opacity=".1"/><path ${L} d="M4 48 18 40 34 44 50 28 66 32 84 16 116 10"/><circle cx="116" cy="10" r="2.4" ${f}/>`,
+    donut:()=>`<circle cx="60" cy="32" r="22" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="4.5"/><circle cx="60" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="94 138" transform="rotate(-90 60 32)"/>`+TX(60,36,'68%'),
+    gauge:()=>`<path d="M26 54A34 34 0 0 1 94 54" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="4.5" stroke-linecap="round"/><path d="M26 54A34 34 0 0 1 84 30" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>`+TX(60,52,'74%'),
+    radar:()=>[[60,6,98,26,98,50,60,60,22,50,22,26],[60,22,84,32,84,46,60,52,36,46,36,32]].map(p=>`<polygon ${F} points="${p.join(' ')}"/>`).join('')+`<polygon points="60,14 88,28 80,50 60,54 32,46 28,28" ${f} fill-opacity=".22" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" ${N}/>`+[[60,14],[88,28],[80,50],[60,54],[32,46],[28,28]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" ${f}/>`).join(''),
+    tree:()=>[[4,4,60,34],[66,4,50,20],[66,26,50,16],[4,40,34,18],[40,40,34,18],[76,44,40,14]].map(([x,y,w,h],i)=>`<rect ${f} x="${x}" y="${y}" width="${w}" height="${h}" rx="3" opacity="${.8-i*.1}"/>`).join(''),
+    heat:()=>Array.from({length:24},(_,i)=>`<rect ${f} x="${6+(i%8)*14}" y="${4+Math.floor(i/8)*18}" width="11" height="14" rx="2.5" opacity="${(.12+((i*37)%10)/12).toFixed(2)}"/>`).join(''),
+    dots:()=>`<path ${F} d="M6 4V58H116"/><path d="M10 50 112 10" stroke="currentColor" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 3" ${N}/>`+[[16,46],[28,38],[40,42],[54,30],[66,32],[80,20],[94,26],[106,12],[46,18],[84,42]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" ${f} opacity=".75"/>`).join(''),
+    wf:()=>`<path ${F} d="M4 58H116"/>`+[[8,6,50,1],[28,12,16,.55],[48,22,12,.55],[68,30,10,.55],[88,26,32,1]].map(([x,y,h,o])=>`<rect ${f} x="${x}" y="${y}" width="14" height="${h}" rx="2.5" opacity="${o}"/>`).join(''),
+    rows:()=>[100,76,90,58].map((w,i)=>`<rect x="6" y="${8+i*13}" width="108" height="5" rx="2.5" ${f} opacity=".12"/><rect x="6" y="${8+i*13}" width="${w}" height="5" rx="2.5" ${f} opacity=".7"/>`).join(''),
+    tl:()=>`<path ${F} stroke-opacity=".3" d="M6 32H114"/>`+[14,38,58,86,106].map((x,i)=>`<circle cx="${x}" cy="32" r="3.4" fill="var(--card)" stroke="currentColor" stroke-width="1.6" ${N}/>${i==2?`<circle cx="${x}" cy="32" r="1.6" ${f}/>`:''}`).join(''),
+    matrix:()=>`<path ${F} stroke-opacity=".3" d="M60 4V60M6 32H114"/>`+[[28,16],[88,14],[34,46],[90,46],[62,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" ${f} opacity=".14"/><circle cx="${x}" cy="${y}" r="2.8" ${f}/>`).join(''),
+    map:()=>`<path d="M8 40Q20 8 46 18T84 12Q110 20 112 44Q80 58 40 54Z" ${f} fill-opacity=".08" stroke="currentColor" stroke-opacity=".35" stroke-width="1" ${N}/>`+[[34,26],[56,22],[78,30],[96,38],[48,42]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" ${f} opacity=".18"/><circle cx="${x}" cy="${y}" r="2" ${f}/>`).join('')
+  };
+  const W=560,H=290,pl=48,pr=16,pt=20,pb=46,iw=W-pl-pr,ih=H-pt-pb,y0=pt+ih;
+  const P=s=>s?s.split(',').map(a=>a.split(':')):[];
+  const tx=(x,y,t,a='middle',c='var(--text-muted)',w=400,s=11)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${s}" font-weight="${w}">${t}</text>`;
+  const nice=m=>{const e=10**Math.floor(Math.log10(m)),r=m/e;return(r<=1?1:r<=2?2:r<=5?5:10)*e};
+  const gr=(lo,hi)=>{let s='';for(let i=0;i<=4;i++){const y=y0-ih*i/4;s+=`<path d="M${pl} ${y}H${W-pr}" stroke="var(--border)"/>`+tx(pl-8,y+4,+(lo+(hi-lo)*i/4).toFixed(1),'end')}return s};
+  const O=[.95,.7,.5,.3,.2],ring=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--card)" stroke="currentColor" stroke-width="2.4"/>`;
+  const M={
+    bars:p=>{const v=p.map(a=>+a[1]),m=nice(Math.max(...v)*1.05),s=iw/v.length;return gr(0,m)+p.map((a,i)=>{const h=v[i]/m*ih,x=pl+s*i+s*.2;return`<rect x="${x}" y="${y0-h}" width="${s*.6}" height="${h}" rx="4" fill="currentColor" opacity=".85"/>`+tx(x+s*.3,y0-h-6,v[i],'middle','var(--subhead)',700)+tx(x+s*.3,y0+16,a[0])}).join('')},
+    pareto:p=>{const q=[...p].sort((a,b)=>b[1]-a[1]),v=q.map(a=>+a[1]),t=v.reduce((a,b)=>a+b),m=nice(v[0]*1.05),s=iw/v.length;let c=0;const k=v.map((x,i)=>{c+=x;return[pl+s*(i+.5),y0-c/t*ih,Math.round(c/t*100)]});return gr(0,m)+q.map((a,i)=>{const h=v[i]/m*ih;return`<rect x="${pl+s*i+s*.2}" y="${y0-h}" width="${s*.6}" height="${h}" rx="4" fill="currentColor" opacity=".45"/>`+tx(pl+s*(i+.5),y0+16,a[0])}).join('')+`<path d="M${k.map(a=>a[0]+' '+a[1]).join('L')}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>`+k.map(a=>ring(a[0],a[1],3.6)+tx(a[0],a[1]-10,a[2]+'%','middle','var(--subhead)',700,10)).join('')},
+    line:p=>{const v=p.map(a=>+a[1]),lo=Math.min(...v)*.9,hi=Math.max(...v)*1.05,n=v.length,xs=i=>pl+iw*(i+.5)/n,ys=x=>y0-(x-lo)/(hi-lo)*ih,d=v.map((x,i)=>xs(i)+' '+ys(x)).join('L');return gr(lo,hi)+`<path d="M${xs(0)} ${y0}L${d}L${xs(n-1)} ${y0}Z" fill="currentColor" opacity=".1"/><path d="M${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>`+v.map((x,i)=>ring(xs(i),ys(x),3.8)+tx(xs(i),ys(x)-10,x,'middle','var(--subhead)',700,10)+tx(xs(i),y0+16,p[i][0])).join('')},
+    donut:p=>{const v=p.map(a=>+a[1]),t=v.reduce((a,b)=>a+b),r=78,C=2*Math.PI*r,cx=170,cy=H/2;let o=0;return v.map((x,i)=>{const l=x/t*C,s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="currentColor" stroke-width="28" opacity="${O[i]}" stroke-dasharray="${l-2} ${C-l+2}" stroke-dashoffset="${-o}" transform="rotate(-90 ${cx} ${cy})"/>`;o+=l;return s}).join('')+tx(cx,cy+8,Math.round(v[0]/t*100)+'%','middle','var(--subhead)',700,26)+tx(cx,cy+28,p[0][0])+p.map((a,i)=>`<rect x="340" y="${86+i*32}" width="14" height="14" rx="3" fill="currentColor" opacity="${O[i]}"/>`+tx(362,98+i*32,a[0]+': '+a[1]+'%','start','var(--subhead)',400,13)).join('')},
+    gauge:p=>{const v=+p[0][1],cx=W/2,cy=H-76,r=120,q=a=>[cx-r*Math.cos(Math.PI*a),cy-r*Math.sin(Math.PI*a)];return`<path d="M${q(0)}A${r} ${r} 0 0 1 ${q(1)}" fill="none" stroke="var(--border)" stroke-width="22" stroke-linecap="round"/><path d="M${q(0)}A${r} ${r} 0 0 1 ${q(v/100)}" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/>`+tx(cx,cy-6,v+'%','middle','var(--subhead)',700,40)+tx(cx,cy+20,p[0][0],'middle','var(--text-muted)',400,13)},
+    radar:p=>{const n=p.length,cx=W/2,cy=H/2+4,R=96,a=i=>-Math.PI/2+2*Math.PI*i/n,q=(i,k)=>[cx+R*k*Math.cos(a(i)),cy+R*k*Math.sin(a(i))];return[.25,.5,.75,1].map(k=>`<polygon points="${p.map((_,i)=>q(i,k)).join(' ')}" fill="none" stroke="var(--border)"/>`).join('')+p.map((_,i)=>`<path d="M${cx} ${cy}L${q(i,1)}" stroke="var(--border)"/>`).join('')+`<polygon points="${p.map((x,i)=>q(i,x[1]/100)).join(' ')}" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>`+p.map((x,i)=>{const[ux,uy]=q(i,x[1]/100),[lx,ly]=q(i,1.2);return`<circle cx="${ux}" cy="${uy}" r="3.6" fill="currentColor"/>`+tx(lx,ly+4,x[0]+' '+x[1],'middle','var(--subhead)',400,12)}).join('')},
+    tree:(p,u,sf)=>{const v=p.map(a=>+a[1]),t=v.reduce((a,b)=>a+b),x0=8,w0=W-16,h0=H-24,lw=w0*v[0]/t,rt=t-v[0];let y=12,o=`<rect x="${x0}" y="12" width="${lw-3}" height="${h0}" rx="6" fill="currentColor" opacity=".9"/>`+tx(x0+12,36,p[0][0],'start','#fff',700,14)+tx(x0+12,56,v[0]+sf,'start','#fff',400,13);p.slice(1).forEach((a,i)=>{const h=h0*a[1]/rt;o+=`<rect x="${x0+lw+3}" y="${y}" width="${w0-lw-3}" height="${h-3}" rx="6" fill="currentColor" opacity="${.75-i*.1}"/>`+tx(x0+lw+14,y+22,a[0]+' '+a[1]+sf,'start','#fff',600,12);y+=h});return o},
+    heat:(p,u)=>{const[r,c]=u.split('|').map(x=>x.split(',')),cw=(iw-30)/c.length,ch=ih/r.length;return r.map((rr,i)=>tx(pl+22,pt+ch*(i+.5)+4,rr,'end')+c.map((cc,j)=>{const v=(i*7+j*13+5)%9+1;return`<rect x="${pl+30+cw*j+2}" y="${pt+ch*i+2}" width="${cw-4}" height="${ch-4}" rx="5" fill="currentColor" opacity="${(.12+v*.09).toFixed(2)}"/>`+tx(pl+30+cw*(j+.5),pt+ch*(i+.5)+4,v*10,'middle','var(--subhead)',600,11)}).join('')).join('')+c.map((cc,j)=>tx(pl+30+cw*(j+.5),y0+18,cc)).join('')},
+    dots:(p,u)=>{const[xt,yt]=u.split('|'),X=p.map(a=>+a[1]),Y=p.map(a=>+a[2]),xl=Math.min(0,Math.min(...X)*1.2),xh=Math.max(...X)*1.15,yl=Math.min(0,Math.min(...Y)*1.2),yh=Math.max(...Y)*1.15,sx=x=>pl+(x-xl)/(xh-xl)*iw,sy=y=>y0-(y-yl)/(yh-yl)*ih;return`<rect x="${pl}" y="${pt}" width="${iw}" height="${ih}" fill="none" stroke="var(--border)"/><path d="M${sx(0)} ${pt}V${y0}M${pl} ${sy(0)}H${W-pr}" stroke="var(--border)"/>`+p.map((a,i)=>`<circle cx="${sx(X[i])}" cy="${sy(Y[i])}" r="7" fill="currentColor" opacity=".7"/>`+tx(sx(X[i]),sy(Y[i])-12,a[0],'middle','var(--subhead)',600,11)).join('')+tx(pl,y0+16,+xl.toFixed(0),'start')+tx(W-pr,y0+16,+xh.toFixed(0),'end')+tx(pl-8,y0,+yl.toFixed(0),'end')+tx(pl-8,pt+8,+yh.toFixed(0),'end')+tx(W/2,H-8,xt,'middle','var(--subhead)',400,12)+`<text transform="rotate(-90 12 ${H/2})" x="12" y="${H/2}" text-anchor="middle" fill="var(--subhead)" font-size="12">${yt}</text>`},
+    wf:p=>{let t=+p[0][1];const it=[[p[0][0],0,t,'t',t]];p.slice(1).forEach(a=>{const d=+a[1],n=t+d;it.push([a[0],Math.min(t,n),Math.max(t,n),d<0?'n':'p',d]);t=n});it.push(['Realised',0,t,'t',t]);const lo=Math.floor(Math.min(...it.map(a=>a[3]=='t'?a[2]:a[1]))*.9/10)*10,hi=nice(Math.max(...it.map(a=>a[2]))*1.05),ys=v=>y0-(v-lo)/(hi-lo)*ih,s=iw/it.length;return gr(lo,hi)+it.map((a,i)=>{const x=pl+s*i+s*.2,top=ys(a[2]),bt=a[3]=='t'?y0:ys(a[1]);return`<rect x="${x}" y="${top}" width="${s*.6}" height="${bt-top}" rx="4" fill="${a[3]=='p'?'var(--ch-risk)':'currentColor'}" opacity="${a[3]=='t'?.9:.6}"/>`+tx(x+s*.3,top-6,a[3]=='t'?a[4]:(a[4]>0?'+':'')+a[4],'middle','var(--subhead)',700)+tx(x+s*.3,y0+16,a[0])}).join('')},
+    rows:(p,u,sf)=>{const v=p.map(a=>+a[1]),m=Math.max(...v)*1.1,s=ih/v.length;return p.map((a,i)=>{const y=pt+s*i+s*.2,w=v[i]/m*(iw-70);return tx(pl+60,y+s*.3+4,a[0],'end','var(--subhead)',400,12)+`<rect x="${pl+70}" y="${y}" width="${iw-70}" height="${s*.6}" rx="5" fill="currentColor" opacity=".1"/><rect x="${pl+70}" y="${y}" width="${w}" height="${s*.6}" rx="5" fill="currentColor" opacity=".8"/>`+tx(pl+78+w,y+s*.3+4,v[i]+sf,'start','var(--subhead)',700,12)}).join('')},
+    tl:p=>{const v=p.map(a=>+a[1]),m=Math.max(...v)*1.1,cy=H/2;return`<path d="M${pl} ${cy}H${W-pr}" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>`+p.map((a,i)=>{const x=pl+v[i]/m*iw,up=i%2==0,ly=up?cy-48:cy+42;return`<path d="M${x} ${cy}V${up?cy-22:cy+22}" stroke="currentColor" opacity=".4"/>`+ring(x,cy,7)+tx(x,ly,a[0],'middle','var(--subhead)',700,12)+tx(x,ly+15,'day '+a[1])}).join('')},
+    matrix:(p,u)=>{const[xt,yt]=u.split('|'),S=ih+10,x0=(W-S)/2,y1=pt-4,sx=v=>x0+v/100*S,sy=v=>y1+S-v/100*S;return`<rect x="${x0}" y="${y1}" width="${S}" height="${S}" rx="6" fill="none" stroke="var(--border)"/><path d="M${x0+S/2} ${y1}V${y1+S}M${x0} ${y1+S/2}H${x0+S}" stroke="var(--border)"/>`+[['Leverage',0,0],['Strategic',1,0],['Non-critical',0,1],['Bottleneck',1,1]].map(([l,a,b])=>tx(x0+S*(a?.75:.25),y1+S*(b?.96:.07),l,'middle','var(--text-muted)',400,12)).join('')+p.map(a=>`<circle cx="${sx(+a[1])}" cy="${sy(+a[2])}" r="8" fill="currentColor" opacity=".25"/><circle cx="${sx(+a[1])}" cy="${sy(+a[2])}" r="4" fill="currentColor"/>`+tx(sx(+a[1]),sy(+a[2])+20,a[0],'middle','var(--subhead)',600,11)).join('')+tx(W/2,H-8,xt+' (low to high)','middle','var(--subhead)',400,12)+`<text transform="rotate(-90 ${x0-14} ${H/2})" x="${x0-14}" y="${H/2}" text-anchor="middle" fill="var(--subhead)" font-size="12">${yt}</text>`},
+    map:p=>`<rect x="${pl-30}" y="${pt-6}" width="${iw+30}" height="${ih+10}" rx="10" fill="currentColor" opacity=".06"/>`+p.map(a=>{const x=pl-30+a[1]/100*(iw+30),y=pt-6+a[2]/100*(ih+10),r=6+a[3]*1.6;return`<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" opacity=".25"/><circle cx="${x}" cy="${y}" r="4" fill="currentColor"/>`+tx(x,y-r-5,a[0]+' ('+a[3]+')','middle','var(--subhead)',600,12)}).join('')+tx(pl-20,y0+22,'Illustrative positions. Bubble size shows the number of suppliers.','start')
+  };
+  const Z=[1,1.4,1.8,2.4];
+  const state={cat:'All', zi:0, idx:null};
+  const $=id=>document.getElementById(id);
+  const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const q=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+  function csv(t){
+    const u=t[5]||'';
+    if(t[3]==='heat'){const[r,c]=u.split('|').map(x=>x.split(','));return[['',...c].map(q).join(','),...r.map((rr,i)=>[rr,...c.map((_,j)=>((i*7+j*13+5)%9+1)*10)].map(q).join(','))].join('\n')}
+    return[(t[3]==='dots'||t[3]==='matrix'?'name,x,y':t[3]==='map'?'name,x,y,suppliers':'label,value'),...P(t[4]).map(a=>a.map(q).join(','))].join('\n');
+  }
+  function downloadFile(name, blob){
+    try{
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url; a.download=name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+      return true;
+    }catch(e){ return false; }
+  }
+  function setStatus(msg){ const st=$('chStatus'); if(st) st.textContent=msg; }
+  function render(body){
+    if(!body) body=document.getElementById('secBody-ai-workforce');
+    if(!body) return;
+    const on=state.cat||'All';
+    const cats=['All',...Object.keys(CATS)];
+    body.innerHTML=`
+      <div class="ch-wrap">
+        <div class="ch-head">
+          <h2>Charts</h2>
+          <p>36 standard chart templates for every department, each tied to the question it answers. Open any template to zoom in and see sample data. Pick one and a Kraubex AI agent builds it from the data sources you connect, with every result traceable in Knowledge.</p>
+        </div>
+        <div class="ch-chips" role="group" aria-label="Filter by topic">
+          ${cats.map(c=>`<button class="ch-chip" aria-pressed="${c===on}" data-c="${c}" ${c==='All'?'':`style="--c:var(--ch-${CATS[c]})"`} onclick="KX_CHARTS.filter('${c}')">${c==='All'?'':'<i></i>'}${c}</button>`).join('')}
+        </div>
+        <div class="ch-grid" id="chGrid">
+          ${T.map((t,i)=>`<button class="ch-card" data-i="${i}" data-c="${t[0]}" style="${(on==='All'||t[0]===on)?'':'display:none; '}--c:var(--ch-${CATS[t[0]]})" onclick="KX_CHARTS.open(${i})">
+            <span class="ch-cat">${t[0]} · ${DEPTS[t[0]]}</span>
+            <svg viewBox="0 0 120 64" aria-hidden="true">${R[t[3]]()}</svg>
+            <b>${t[1]}</b>
+            <span class="ch-q">${t[2]}</span>
+          </button>`).join('')}
+        </div>
+      </div>`;
+  }
+  function filter(c){
+    state.cat=c;
+    document.querySelectorAll('.ch-chip').forEach(b=>b.setAttribute('aria-pressed', b.dataset.c===c));
+    document.querySelectorAll('#chGrid .ch-card').forEach(card=>{
+      card.style.display=(c==='All'||card.dataset.c===c)?'':'none';
+    });
+  }
+  function open(i){
+    const t=T[i]; if(!t) return;
+    state.idx=i; state.zi=0;
+    const p=P(t[4]), unit=t[5]||'', sf=/%/.test(unit)?'%':'';
+    const modal=$('chartModal');
+    if(modal) modal.style.setProperty('--c', `var(--ch-${CATS[t[0]]})`);
+    const title=$('chTitle'); if(title) title.textContent=t[1];
+    const question=$('chQuestion'); if(question) question.textContent=t[2]+' · '+t[0]+' · '+DEPTS[t[0]];
+    const chart=$('chChart');
+    chart.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t[1]}, chart with sample data">${M[t[3]](p,unit,sf)}</svg>`;
+    const tb=$('chTable');
+    tb.innerHTML=(p.length&&t[3]!=='heat')
+      ? `<caption>Sample data (${unit.replace('|',' and ')})</caption>`+p.map(a=>`<tr><td>${a[0]}</td><td>${a.slice(1).join(' / ')}</td></tr>`).join('')
+      : `<caption>Sample data (${unit.replace('|',' by ').replace(/,/g,', ')})</caption>`;
+    const prompt=`Build a "${t[1]}" chart from my connected data to answer: ${t[2]}? Show the data sources used and flag anything that needs my approval.`;
+    const pt=$('chPromptText'); if(pt) pt.value=prompt;
+    const pp=$('chPromptPanel'); if(pp) pp.hidden=true;
+    setStatus('');
+    zoom(0);
+    const ov=$('chartOverlay'); if(ov) ov.classList.add('show');
+    document.body.style.overflow='hidden';
+    const mx=$('chCloseBtn'); if(mx) mx.focus();
+  }
+  function close(){
+    const ov=$('chartOverlay'); if(ov) ov.classList.remove('show');
+    document.body.style.overflow='';
+    const idx=state.idx; state.idx=null;
+    if(idx!==null){ const card=document.querySelector('.ch-card[data-i="'+idx+'"]'); if(card) card.focus(); }
+  }
+  function zoom(n){
+    state.zi=Math.max(0,Math.min(Z.length-1,n));
+    const chart=$('chChart');
+    const s=chart?chart.firstChild:null;
+    if(s) s.style.width=(Z[state.zi]*100)+'%';
+    const zl=$('chZoomLabel'); if(zl) zl.textContent=Math.round(Z[state.zi]*100)+'%';
+  }
+  function togglePrompt(){
+    const pp=$('chPromptPanel'); if(!pp) return;
+    pp.hidden=!pp.hidden;
+    if(!pp.hidden){ const pt=$('chPromptText'); if(pt) pt.focus(); }
+  }
+  async function copyPrompt(){
+    const pt=$('chPromptText'); if(!pt) return;
+    try{ await navigator.clipboard.writeText(pt.value); setStatus('Prompt copied'); }
+    catch(_){ pt.select(); setStatus('Press Ctrl+C to copy the selected prompt'); }
+  }
+  async function share(){
+    const t=T[state.idx]; if(!t) return;
+    const url=location.href.split('#')[0];
+    const d={title:'Kraubex AI: '+t[1], text:t[1]+': '+t[2]+' Sample chart template from Kraubex AI.', url};
+    try{
+      if(navigator.share){ await navigator.share(d); return; }
+      throw 0;
+    }catch(e){
+      if(e&&e.name==='AbortError') return;
+      try{ await navigator.clipboard.writeText(d.text+' '+url); setStatus('Link and description copied'); }
+      catch(_){ setStatus('Sharing is not available here.'); }
+    }
+  }
+  function downloadCSV(){
+    const t=T[state.idx]; if(!t) return;
+    const name=slug(t[1])+'-sample-data.csv';
+    const ok=downloadFile(name, new Blob([csv(t)], {type:'text/csv;charset=utf-8'}));
+    setStatus(ok ? 'Saved '+name : 'Could not save the file here.');
+  }
+  async function downloadPNG(){
+    const t=T[state.idx]; if(!t) return;
+    try{
+      const chart=$('chChart');
+      const cs=getComputedStyle(chart);
+      const s=chart.firstChild.cloneNode(true);
+      s.removeAttribute('style');
+      s.setAttribute('width', W*2);
+      s.setAttribute('height', H*2);
+      s.setAttribute('color', cs.color);
+      s.setAttribute('font-family','Roboto, Arial, sans-serif');
+      s.insertAdjacentHTML('afterbegin', `<rect width="${W}" height="${H}" fill="var(--bg)"/>`);
+      const x=new XMLSerializer().serializeToString(s).replace(/var\((--[\w-]+)\)/g,(m,n)=>cs.getPropertyValue(n).trim()||'#888');
+      const im=new Image();
+      await new Promise((ok,no)=>{ im.onload=ok; im.onerror=no; im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x); });
+      const c=document.createElement('canvas'); c.width=W*2; c.height=H*2;
+      c.getContext('2d').drawImage(im,0,0);
+      const b=await new Promise(r=>c.toBlob(r,'image/png'));
+      if(!b) throw 0;
+      const name=slug(t[1])+'.png';
+      const ok=downloadFile(name, b);
+      setStatus(ok ? 'Saved '+name : 'Could not save the file here.');
+    }catch(_){ setStatus('Could not create the image here.'); }
+  }
+  document.addEventListener('keydown', e=>{
+    const ov=document.getElementById('chartOverlay');
+    if(e.key==='Escape' && ov && ov.classList.contains('show')) close();
+  });
+  return {render, filter, open, close, zoom, togglePrompt, copyPrompt, share, downloadCSV, downloadPNG};
+})();
+window.KX_CHARTS = KX_CHARTS;
+function renderChartsBody(body){
+  KX_CHARTS.render(body);
+}
+
 const agentTokenLimits = {};
 function getAgentCostData(a){
   const h = hashStr(a.name);
@@ -5164,7 +5469,7 @@ const sectionConfig = {
       {items:[{id:'overview', label:'Overview'}]},
       {title:'USAGE & COST', items:[{id:'usage', label:'Usage & Cost'}]},
       {title:'OBSERVABILITY', items:[{id:'observability', label:'Agent Health & Performance'}]},
-      {title:'VISUALIZATION', items:[{id:'agent-map', label:'Agent Map'}]},
+      {title:'VISUALIZATION', items:[{id:'agent-map', label:'Agent Map'},{id:'charts', label:'Charts'}]},
       {title:'MY WORKFORCE', items:[{id:'active',label:'Active Agents'},{id:'running',label:'Running'},{id:'attention',label:'Needs Attention'},{id:'completed',label:'Completed'}]},
       {title:'DEPARTMENTS', items: departments.map(d=>({id:'dept-'+deptSlug(d.name), label:d.name}))},
     ],
