@@ -15,6 +15,19 @@
     .academy h3 { color: #002642; font-size: 1.05rem; margin: 1rem 0 .4rem; }
     .academy p { margin: 0 0 .8rem; }
     .academy-sub { color: #002642; font-weight: 500; margin-bottom: 1rem; }
+    .resource-rows { display: flex; flex-direction: column; gap: .85rem; margin-top: 1.2rem; }
+    .resource-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "kind arrow" "title arrow" "desc arrow" "meta arrow"; gap: .15rem .9rem; width: 100%; background: #fff; border: 1px solid #e3dfd3; border-radius: 14px; padding: 1rem 1.2rem; margin: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+    .resource-row:hover { border-color: #B83E01; box-shadow: 0 10px 24px rgba(0,0,0,.07); transform: translateY(-1px); }
+    .resource-kind { grid-area: kind; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #B83E01; }
+    .resource-row-title { grid-area: title; font-family: 'Inria Serif', Georgia, serif; font-size: 1.4rem; font-weight: 700; color: #002642; line-height: 1.25; }
+    .resource-row-desc { grid-area: desc; font-size: .95rem; color: #5a5a55; }
+    .resource-row-meta { grid-area: meta; font-size: .82rem; color: #6b7280; }
+    .resource-arrow { grid-area: arrow; align-self: center; font-size: 1.6rem; color: #B83E01; padding-left: .4rem; }
+    .resource-back { display: inline-flex; align-items: center; gap: .35rem; background: none; border: 1px solid #d5d0c3; border-radius: 999px; padding: .4rem .9rem; margin: 0 0 1rem; color: #B83E01; font: 600 .9rem Roboto, Arial, sans-serif; cursor: pointer; }
+    .resource-back:hover { border-color: #B83E01; background: #fff; }
+    .resource-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #B83E01; margin: 0 0 .2rem; }
+    .resource-post svg { width: 100%; height: auto; display: block; margin: 1rem 0; }
+    .resource-post h2 { margin-top: 1.4rem; }
     .academy a { color: #B83E01; }
     .academy-nav { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: 0 0 1.5rem; }
     .academy-nav a { color: #002642; font-weight: 700; text-decoration: none; }
@@ -85,9 +98,35 @@
   </header>
 
   <main class="academy">
-    <h1>Kraubex AI Academy</h1>
-    <p class="academy-sub">AI Agents for Procurement</p>
-    <nav class="academy-nav" aria-label="Academy sections">
+    <section id="resourcesListView" class="resources-list" aria-label="Resources">
+      <h1>Resources</h1>
+      <p class="academy-sub">Courses and guides from Kraubex AI Academy</p>
+      <div class="resource-rows">
+        <button type="button" class="resource-row" data-post="post-academy">
+          <span class="resource-kind">Course</span>
+          <span class="resource-row-title">AI Agents for Procurement</span>
+          <span class="resource-row-desc">Six lessons on using AI agents in procurement, a supplier case study and a 24-question practice quiz.</span>
+          <span class="resource-row-meta">6 lessons · 24 quiz questions</span>
+          <span class="resource-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="resource-row" data-post="post-supply-chain">
+          <span class="resource-kind">Blog</span>
+          <span class="resource-row-title">25 priorities for a stronger supply chain, with examples</span>
+          <span class="resource-row-desc">Five themes with practical examples, plus the EU rules changing now.</span>
+          <span class="resource-row-meta">Blog · ~8 min read</span>
+          <span class="resource-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="postView" hidden>
+      <button type="button" class="resource-back" id="resourceBack">← All resources</button>
+
+      <section id="post-academy" class="resource-post" hidden>
+        <p class="resource-kicker">Kraubex AI Academy</p>
+        <h1>AI Agents for Procurement</h1>
+        <p class="academy-sub">Six lessons, a supplier case study and a practice quiz</p>
+        <nav class="academy-nav" aria-label="Academy sections">
       <a href="#l1" class="academy-tab" data-target="l1">Lesson 1</a>
       <a href="#l2" class="academy-tab" data-target="l2">Lesson 2</a>
       <a href="#l3" class="academy-tab" data-target="l3">Lesson 3</a>
@@ -443,6 +482,88 @@
     <fieldset data-k="B"><legend>23. The best first pilot is</legend><button data-o="A">A) all categories at once</button><button data-o="B">B) one category with a named owner</button><button data-o="C">C) automatic ordering company-wide</button><p hidden><b></b> Small and owned is easier to stop.</p></fieldset>
     <fieldset data-k="A"><legend>24. An audit trail helps you</legend><button data-o="A">A) see who or what did which step</button><button data-o="B">B) avoid all errors in advance</button><button data-o="C">C) skip approvals for repeat orders</button><p hidden><b></b> It records each step.</p></fieldset>
     </div>
+      </section>
+
+      <article id="post-supply-chain" class="resource-post academy-card">
+        <p class="resource-kicker">Kraubex AI Academy</p>
+        <h1>25 priorities for a stronger supply chain, with examples</h1>
+        <p>A port closes, a tariff changes or demand jumps. These 25 priorities help you respond. The examples follow an invented machine builder.</p>
+        <svg viewBox="0 0 360 390" role="img" aria-label="Five themes of a modern supply chain"><rect width="360" height="390" rx="12" fill="#002642"/><text x="180" y="36" fill="#EFEEE7" font-size="17" font-weight="700" text-anchor="middle">25 priorities, five themes</text><rect x="20" y="56" width="320" height="52" rx="8" fill="#EFEEE7"/><rect x="20" y="56" width="56" height="52" rx="8" fill="#B83E01"/><text x="48" y="89" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">4</text><text x="92" y="87" fill="#002642" font-size="15" font-weight="700">1. See what is coming</text><rect x="20" y="121" width="320" height="52" rx="8" fill="#EFEEE7"/><rect x="20" y="121" width="56" height="52" rx="8" fill="#B83E01"/><text x="48" y="154" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">8</text><text x="92" y="152" fill="#002642" font-size="15" font-weight="700">2. Know your network</text><rect x="20" y="186" width="320" height="52" rx="8" fill="#EFEEE7"/><rect x="20" y="186" width="56" height="52" rx="8" fill="#B83E01"/><text x="48" y="219" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">6</text><text x="92" y="217" fill="#002642" font-size="15" font-weight="700">3. Protect the flow</text><rect x="20" y="251" width="320" height="52" rx="8" fill="#EFEEE7"/><rect x="20" y="251" width="56" height="52" rx="8" fill="#B83E01"/><text x="48" y="284" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">4</text><text x="92" y="282" fill="#002642" font-size="15" font-weight="700">4. Trust and prove</text><rect x="20" y="316" width="320" height="52" rx="8" fill="#EFEEE7"/><rect x="20" y="316" width="56" height="52" rx="8" fill="#B83E01"/><text x="48" y="349" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">3</text><text x="92" y="347" fill="#002642" font-size="15" font-weight="700">5. Decide and act</text></svg>
+        <section>
+          <h2>1. See what is coming</h2>
+          <h3>AI-embedded planning</h3><p>It predicts needs and limits. <em>Example:</em> The system warns in March that motors will run short in May.</p>
+          <h3>Demand sensing</h3><p>It catches market shifts early. <em>Example:</em> Spare-part orders from one region double, so the planner revises the forecast.</p>
+          <h3>Scenario simulation</h3><p>It rehearses trouble. <em>Example:</em> What if a key supplier is three weeks late?</p>
+          <h3>Risk sensing</h3><p>It watches for warning signs. <em>Example:</em> A supplier starts missing confirmation dates, so the buyer calls before a delivery fails.</p>
+        </section>
+        <section>
+          <h2>2. Know your network</h2>
+          <h3>Multi-tier mapping</h3><p>Look beyond direct vendors. <em>Example:</em> Two shaft suppliers both buy from one steel mill.</p>
+          <h3>Supplier diversification</h3><p>Avoid a single point of failure. <em>Example:</em> A second maker is qualified with its own steel source.</p>
+          <h3>Network rebalancing</h3><p>Review where you buy and store. <em>Example:</em> A bulky part moves to a nearer supplier to cut lead time.</p>
+          <h3>Tariff readiness</h3><p>Know your exposure. <em>Example:</em> Buyers compare total cost before and after a possible duty.</p>
+          <h3>Trade compliance agility</h3><p>Keep documents current. <em>Example:</em> A missing proof of origin is caught before shipment.</p>
+          <h3>Procurement intelligence</h3><p>Buy with better information. <em>Example:</em> Spend data shows three plants buying the same bearing at different prices.</p>
+          <h3>Supplier performance insight</h3><p>Track what suppliers deliver. <em>Example:</em> On-time delivery falls from 95% to 80%, which starts a review.</p>
+          <h3>Supplier collaboration</h3><p>Share plans early. <em>Example:</em> A six-month forecast lets a supplier reserve capacity.</p>
+        </section>
+        <section>
+          <h2>3. Protect the flow</h2>
+          <h3>Control tower visibility</h3><p>See the whole picture. <em>Example:</em> A late shipment appears next to current stock and open orders.</p>
+          <h3>Inventory segmentation</h3><p>Match rules to importance. <em>Example:</em> A cheap but custom seal gets extra stock because it can stop production.</p>
+          <h3>Service-level protection</h3><p>Put customers first where it counts. <em>Example:</em> Scarce parts go to a customer whose line is down.</p>
+          <h3>Exception management</h3><p>Give problems an owner. <em>Example:</em> Less than two weeks of stock triggers a task for the buyer.</p>
+          <h3>Logistics agility</h3><p>Have another route. <em>Example:</em> Urgent parts switch from sea to rail or air.</p>
+          <h3>Resilience-by-design</h3><p>Plan backup from the start. <em>Example:</em> A new machine uses a part that two suppliers can make.</p>
+        </section>
+        <section>
+          <h2>4. Trust and prove</h2>
+          <h3>Data trust</h3><p>Check your records. <em>Example:</em> The ERP says four weeks, but deliveries take six.</p>
+          <h3>Traceability depth</h3><p>Follow materials. <em>Example:</em> A faulty steel batch is traced to the affected machines.</p>
+          <h3>Sustainability evidence</h3><p>Show proof. <em>Example:</em> Emissions figures come with the supplier’s method and source.</p>
+          <h3>Cost-to-serve insight</h3><p>Find hidden costs. <em>Example:</em> Small rush orders make one profitable-looking account lose money.</p>
+        </section>
+        <section>
+          <h2>5. Decide and act</h2>
+          <h3>Decision intelligence</h3><p>Turn data into choices. <em>Example:</em> Managers compare air freight with a two-week production delay.</p>
+          <h3>Automation discipline</h3><p>Automate within limits. <em>Example:</em> Routine reorders are drafted, and large ones need approval.</p>
+          <h3>Human-governed AI</h3><p>Keep people accountable. <em>Example:</em> The buyer sees why a supplier was recommended and can reject it.</p>
+        </section>
+        <section>
+          <h2>What is changing now</h2>
+          <p><em>Status: 31 December 2026. Check whether each rule applies to you; this is not legal advice.</em></p>
+          <h3>Carbon border levy (CBAM)</h3><p>Importing more than 50 tonnes a year of covered goods such as steel or aluminium brings duties. Certificate sales start on 1 February 2027, and the first declaration, covering 2026 imports, is due on 30 September 2027. <a href="https://www.dihk.de/en/service-portal/for-business-owners-and-entrepreneurs/cbam-certificates-for-manufacturing-emissions-of-certain-imported-goods-from-2027-194938">DIHK</a></p>
+          <h3>Deforestation rules (EUDR)</h3><p>They apply from 30 December 2026, and from 30 June 2027 for many micro and small firms. Check whether any wood or rubber products you handle are listed. <a href="https://doublehelixtracking.com/eudr-regulation-explained-what-changes-and-when/">Timeline</a></p>
+          <h3>Cyber Resilience Act</h3><p>Since 11 September 2026, makers of products with digital elements must report actively exploited vulnerabilities and severe incidents. Main duties follow on 11 December 2027. <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting">European Commission</a></p>
+          <h3>NIS2 in Germany</h3><p>In force since December 2025. Firms in scope must manage cyber risk in their supply chains, so suppliers may be asked for evidence. <a href="https://www.dihk.de/en/dihk-on-nis2-implementation-greater-clarity-less-bureaucracy-strong-cybersecurity-frameworks-169762">DIHK</a></p>
+        </section>
+        <section>
+          <h2>Do not forget cyber risk</h2>
+          <p>A supplier can stop delivering because its systems are down. Ask critical suppliers how they back up data, control access and report incidents. Verify any change of bank details through a known contact. Give AI agents read-only access until they have earned more.</p>
+        </section>
+        <section>
+          <h2>Five numbers to track</h2>
+          <ul>
+            <li><b>On-time, in-full delivery:</b> orders that arrive complete and on time.</li>
+            <li><b>Lead time accuracy:</b> actual against planned.</li>
+            <li><b>Single-source share:</b> critical parts with only one qualified supplier.</li>
+            <li><b>Days of cover:</b> stock divided by daily use.</li>
+            <li><b>Time to respond:</b> from alert to decision.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>A 90-day plan</h2>
+          <ul>
+            <li><b>Days 1–30:</b> list ten critical parts, their suppliers and stock cover.</li>
+            <li><b>Days 31–60:</b> fix lead times and check which rules apply.</li>
+            <li><b>Days 61–90:</b> rehearse one disruption and pilot one alert with an owner.</li>
+          </ul>
+        </section>
+        <h2>Your first step</h2>
+        <p>Pick one part that could stop production. Ask who supplies it, how long stock lasts and who decides if delivery fails.</p>
+        <p><strong>Which example sounds most like your company?</strong></p>
+      </article>
+    </div>
   </main>
 
   <footer>
@@ -496,36 +617,74 @@
   </script>
 
   <script>
-    // Academy sections as tabs: show only the selected lesson (default Lesson 1)
+    // Resources routing: post list + Academy tabs/pagers
     (function () {
+      var listView = document.getElementById('resourcesListView');
+      var postView = document.getElementById('postView');
+      var backBtn = document.getElementById('resourceBack');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('.resource-row'));
+      var posts = Array.prototype.slice.call(document.querySelectorAll('.resource-post'));
       var tabs = Array.prototype.slice.call(document.querySelectorAll('.academy-tab'));
       var panels = Array.prototype.slice.call(document.querySelectorAll('.academy-panel'));
-      if (!tabs.length || !panels.length) return;
-      function panelTitle(p) {
-        var h = p.querySelector('h2');
-        return h ? h.textContent.trim() : p.id;
-      }
-      function scrollToPanel(panel) {
-        if (panel && panel.scrollIntoView) {
+      if (!listView || !postView) return;
+      function panelExists(id) { return panels.some(function (p) { return p.id === id; }); }
+      function scrollToEl(el) {
+        if (el && el.scrollIntoView) {
           var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+          el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
         }
       }
-      function show(id) {
-        if (!panels.some(function (p) { return p.id === id; })) id = 'l1';
+      function showPanel(id) {
+        if (!panelExists(id)) id = panels.length ? panels[0].id : '';
         panels.forEach(function (p) { p.hidden = (p.id !== id); });
         tabs.forEach(function (t) {
           var on = t.dataset.target === id;
           t.classList.toggle('active', on);
           t.setAttribute('aria-current', on ? 'page' : 'false');
         });
-        if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
       }
+      function showList() {
+        listView.hidden = false;
+        postView.hidden = true;
+        posts.forEach(function (p) { p.hidden = true; });
+      }
+      function showPost(id, panelId) {
+        var post = document.getElementById(id);
+        if (!post || posts.indexOf(post) === -1) { showList(); return; }
+        listView.hidden = true;
+        postView.hidden = false;
+        posts.forEach(function (p) { p.hidden = (p.id !== id); });
+        if (id === 'post-academy') showPanel(panelId || 'l1');
+      }
+      function setHash(v) {
+        if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+      }
+      function route() {
+        var v = (location.hash || '').replace('#', '');
+        if (!v || v === 'resources') { showList(); return; }
+        if (panelExists(v)) { showPost('post-academy', v); return; }
+        if (document.getElementById(v) && posts.indexOf(document.getElementById(v)) !== -1) { showPost(v); return; }
+        showList();
+      }
+      rows.forEach(function (r) {
+        r.addEventListener('click', function () {
+          var id = r.dataset.post;
+          setHash(id);
+          showPost(id);
+          window.scrollTo(0, 0);
+        });
+      });
+      if (backBtn) backBtn.addEventListener('click', function () {
+        setHash('resources');
+        showList();
+        window.scrollTo(0, 0);
+      });
       function goTo(idx) {
         var panel = panels[idx];
         if (!panel) return;
-        show(panel.id);
-        scrollToPanel(panel);
+        showPanel(panel.id);
+        setHash(panel.id);
+        scrollToEl(panel);
       }
       // Previous / Next pager at the bottom of every lesson and section
       panels.forEach(function (p, i) {
@@ -559,14 +718,13 @@
         t.addEventListener('click', function (e) {
           e.preventDefault();
           var id = t.dataset.target;
-          show(id);
-          scrollToPanel(document.getElementById(id));
+          showPanel(id);
+          setHash(id);
+          scrollToEl(document.getElementById(id));
         });
       });
-      show((location.hash || '').replace('#', '') || 'l1');
-      window.addEventListener('hashchange', function () {
-        show((location.hash || '').replace('#', '') || 'l1');
-      });
+      route();
+      window.addEventListener('hashchange', route);
     })();
   </script>
 
