@@ -578,6 +578,27 @@
   .d-prompt label{color:var(--text-muted); font-size:13px;}
   #dashPromptText{width:100%; font:inherit; font-size:13.5px; color:var(--subhead); background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px; resize:vertical;}
   @media (max-width:520px){ .d-grid{grid-template-columns:1fr;} .d-mh{flex-direction:column;} }
+  .d-card-add{border-style:dashed; border-left:4px dashed var(--border); background:transparent;}
+  .d-card-add:hover{border-color:var(--headline); border-left-color:var(--headline);}
+  .d-card-add .d-num{background:var(--headline); font-size:20px;}
+  .d-card-custom{border-left-color:var(--headline);}
+  .d-card-custom .d-num{background:var(--headline); font-size:15px;}
+  .db-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:16px; margin-top:14px;}
+  .db-form{display:flex; flex-direction:column; gap:8px; min-width:0;}
+  .db-form label{font-size:12px; font-weight:600; color:var(--subhead); display:flex; flex-direction:column; gap:4px;}
+  .db-form input, .db-form select{padding:7px 9px; border:1px solid var(--border); border-radius:7px; font:inherit; font-size:13px; background:var(--bg); color:var(--subhead); width:100%;}
+  .db-row{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .db-kpi-head{display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; color:var(--subhead); margin-top:4px;}
+  .db-kpi-head button{font-size:11px; padding:4px 9px; border:1px solid var(--border); border-radius:6px; background:var(--card); cursor:pointer; color:var(--headline); font-family:inherit;}
+  .db-kpi-row{display:grid; grid-template-columns:1.3fr .8fr .8fr 26px; gap:6px; align-items:center;}
+  .db-kpi-row input{padding:6px 8px; font-size:12.5px;}
+  .db-kpi-del{width:24px; height:24px; border:1px solid var(--border); border-radius:6px; background:var(--card); color:#791F1F; cursor:pointer; font-size:12px; line-height:1; padding:0;}
+  .db-preview{background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:8px; min-width:0;}
+  .db-preview h3{font-size:14px; margin:0; color:var(--headline);}
+  .db-preview .d-kp{grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); margin:0;}
+  .db-preview .d-chart{background:var(--card);}
+  @media (max-width:760px){ .db-grid{grid-template-columns:1fr;} }
+  @media (max-width:520px){ .db-row{grid-template-columns:1fr;} }
   .usage-bar{width:80px; height:7px; border-radius:4px; background:var(--bg); overflow:hidden; margin:0 auto;}
   .usage-bar-fill{height:100%; background:#27500A; border-radius:4px;}
   .usage-bar-fill.near{background:#EF9F27;}
@@ -1657,6 +1678,58 @@
       <label for="dashPromptText">Prompt for your Kraubex AI agents. Edit it, then paste it into Agent Tasks or Chat.</label>
       <textarea id="dashPromptText" rows="3"></textarea>
       <button class="btn btn-primary" onclick="KX_DASHBOARDS.copyPrompt()">Copy prompt</button>
+    </div>
+  </div>
+</div>
+
+<div class="d-overlay" id="dashBuilderOverlay" onclick="if(event.target===this) KX_DASHBOARDS.closeBuilder()">
+  <div class="d-modal" id="dashBuilderModal" role="dialog" aria-modal="true" aria-labelledby="dbTitle">
+    <div class="d-mh">
+      <div>
+        <small>Custom dashboard template</small>
+        <h2 id="dbTitle">Design your own dashboard</h2>
+        <p>Define the KPIs, data source, frequency, owner and trend. The preview updates live; save it to add it to your Dashboards grid.</p>
+      </div>
+      <button class="wf-close" onclick="KX_DASHBOARDS.closeBuilder()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="db-grid">
+      <div class="db-form">
+        <div class="db-row">
+          <label>Dashboard title<input id="dbName" type="text" value="My Procurement Dashboard"></label>
+          <label>Area / department<input id="dbArea" type="text" value="Procurement"></label>
+        </div>
+        <label>Description<input id="dbDesc" type="text" value="My key procurement KPIs, trends and owners."></label>
+        <div class="db-row">
+          <label>Data source<input id="dbSource" type="text" value="ERP, contracts and supplier data"></label>
+          <label>Frequency<select id="dbFreq"><option>Daily</option><option>Weekly</option><option selected>Monthly</option><option>Quarterly</option></select></label>
+        </div>
+        <div class="db-row">
+          <label>Accountable owner<input id="dbOwner" type="text" value="Procurement lead"></label>
+          <label>Chart type<select id="dbChartType"><option value="line">Line</option><option value="bars">Bars</option></select></label>
+        </div>
+        <label>Chart label<input id="dbChartLabel" type="text" value="KPI trend, %"></label>
+        <label>Six monthly values for Jul–Dec (comma-separated)<input id="dbSeries" type="text" value="88,89,90,92,91,91"></label>
+        <div class="db-kpi-head"><span>KPIs (name, current, target)</span><button type="button" onclick="KX_DASHBOARDS.addKpiRow()">+ Add KPI</button></div>
+        <div id="dbKpiRows"></div>
+      </div>
+      <div class="db-preview">
+        <h3 id="dbPrevTitle">My Procurement Dashboard</h3>
+        <div id="dbPrevKpis" class="d-kp"></div>
+        <div id="dbPrevChart" class="d-chart"></div>
+      </div>
+    </div>
+    <div class="d-actions">
+      <button class="btn btn-primary" onclick="KX_DASHBOARDS.saveCustom()">Save dashboard</button>
+      <button class="btn btn-ghost" onclick="KX_DASHBOARDS.builderPrompt()">Use prompt</button>
+      <button class="btn btn-ghost" onclick="KX_DASHBOARDS.downloadBuilderCSV()">Download CSV</button>
+    </div>
+    <p class="d-status" id="dbStatus" role="status"></p>
+    <div class="d-prompt" id="dbPromptPanel" hidden>
+      <label for="dbPromptText">Prompt for your Kraubex AI agents. Edit it, then paste it into Agent Tasks or Chat.</label>
+      <textarea id="dbPromptText" rows="3"></textarea>
+      <button class="btn btn-primary" onclick="KX_DASHBOARDS.copyBuilderPrompt()">Copy prompt</button>
     </div>
   </div>
 </div>
@@ -2813,6 +2886,9 @@ const KX_DASHBOARDS = (function(){
   ['Risk & Resilience','Supply Chain Risk Dashboard','Critical supplier exposure, disruptions and mitigation progress.','Risk monitoring tool, supplier data','Weekly','Risk manager','Critical supplier exposure:€2.1M:€1.5M|Disruptions this quarter:7:3|Mitigation progress:68%:90%','Mitigation progress, %|40,48,55,60,64,68','line'],
   ['Sustainability','Supply Chain ESG Dashboard','Emissions, waste, supplier assessments and reporting coverage.','ESG platform, supplier questionnaires','Quarterly','Sustainability manager','Emissions (Scope 3):4.2k tCO2e:3.8k tCO2e|Waste recycled:72%:80%|Suppliers assessed:58%:80%|Reporting coverage:81%:100%','Suppliers assessed, %|40,44,48,52,55,58','bars']];
   const COL=['--d-p2p','--d-sup','--d-spend'],MO=['Jul','Aug','Sep','Oct','Nov','Dec'];
+  let customDash=null;
+  try { const raw=window.localStorage.getItem('kx_custom_dashboard'); if(raw) customDash=JSON.parse(raw); } catch(e){}
+  function list(){ return customDash ? D.concat([customDash]) : D; }
   const $=id=>document.getElementById(id);
   const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const K=d=>d[6].split('|').map(x=>x.split(':'));
@@ -2840,20 +2916,24 @@ const KX_DASHBOARDS = (function(){
           <p>Each dashboard covers one area of the supply chain and the KPIs that matter there. Open a card to see sample data and the dashboard design: every KPI with its data source, reporting frequency, target and accountable owner. Kraubex AI agents build them from the data sources you connect, with every result traceable in Knowledge.</p>
         </div>
         <div class="d-grid" id="dashGrid">
-          ${D.map((d,i)=>`<button class="d-card" data-i="${i}" style="--c:var(${COL[i%3]})" onclick="KX_DASHBOARDS.open(${i})">
-            <span class="d-num">${i+1}</span>
+          ${list().map((d,i)=>`<button class="d-card${i>=D.length?' d-card-custom':''}" data-i="${i}" style="--c:var(${COL[i%3]})" onclick="KX_DASHBOARDS.open(${i})">
+            <span class="d-num">${i<D.length?(i+1):'★'}</span>
             <div><h3>${esc(d[0])}</h3><b>${esc(d[1])}</b><p>${esc(d[2])}</p></div>
             ${spark(d)}
           </button>`).join('')}
+          <button class="d-card d-card-add" onclick="KX_DASHBOARDS.openBuilder()">
+            <span class="d-num">+</span>
+            <div><h3>Design custom dashboard</h3><b>Create your own template</b><p>KPIs, data source, frequency, owner, trend chart and an agent prompt.</p></div>
+          </button>
           <div class="d-note"><h3>Dashboard design</h3><p>Define each KPI, its data source, reporting frequency, target and accountable owner.</p></div>
         </div>
       </div>`;
   }
   function open(i){
-    const d=D[i]; if(!d) return;
+    const d=list()[i]; if(!d) return;
     cur=i; last=document.querySelector(`.d-card[data-i="${i}"]`);
     const modal=$('dashModal'); if(modal) modal.style.setProperty('--c', `var(${COL[i%3]})`);
-    const area=$('dashArea'); if(area) area.textContent=`${i+1}. ${d[0]}`;
+    const area=$('dashArea'); if(area) area.textContent=`${i<D.length?(i+1)+'. ':'★ '}${d[0]}`;
     const title=$('dashTitle'); if(title) title.textContent=d[1];
     const q=$('dashQuestion'); if(q) q.textContent=d[2];
     const kp=$('dashKpis');
@@ -2886,7 +2966,7 @@ const KX_DASHBOARDS = (function(){
     catch(_){ pt.select(); setStatus('Press Ctrl+C to copy the selected prompt'); }
   }
   async function share(){
-    const d=D[cur]; if(!d) return;
+    const d=list()[cur]; if(!d) return;
     const o={title:'Kraubex AI: '+d[1], text:d[1]+': '+d[2]+' Sample dashboard from Kraubex AI.', url:location.href.split('#')[0]};
     try{
       if(navigator.share){ await navigator.share(o); return; }
@@ -2898,7 +2978,7 @@ const KX_DASHBOARDS = (function(){
     }
   }
   function downloadCSV(){
-    const d=D[cur]; if(!d) return;
+    const d=list()[cur]; if(!d) return;
     const q=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
     const csv=['KPI,Current,Target,Data source,Frequency,Owner',...K(d).map(k=>[...k,d[3],d[4],d[5]].map(q).join(',')),'','Month,'+q(d[7].split('|')[0]),...S(d).map((x,i)=>MO[i]+','+x)].join('\n');
     try{
@@ -2910,11 +2990,133 @@ const KX_DASHBOARDS = (function(){
       setStatus('Saved '+name);
     }catch(e){ setStatus('Could not save the file here.'); }
   }
+  /* ---- Custom dashboard builder ---- */
+  const cleanKpi=s=>String(s||'').replace(/[:|]/g,' ').trim();
+  function kpiRow(data){
+    const row=document.createElement('div'); row.className='db-kpi-row';
+    const names=['db-kpi-name','db-kpi-val','db-kpi-tgt'];
+    const ph=['KPI name','Current','Target'];
+    names.forEach(function(cls,idx){
+      const inp=document.createElement('input'); inp.type='text'; inp.className=cls; inp.placeholder=ph[idx];
+      inp.value=data && data[idx] ? data[idx] : '';
+      inp.addEventListener('input', previewBuilder);
+      row.appendChild(inp);
+    });
+    const del=document.createElement('button'); del.type='button'; del.className='db-kpi-del'; del.setAttribute('aria-label','Remove KPI'); del.textContent='✕';
+    del.addEventListener('click', function(){ if($('dbKpiRows') && $('dbKpiRows').children.length>1){ row.remove(); previewBuilder(); } });
+    row.appendChild(del);
+    return row;
+  }
+  function addKpiRow(){
+    const wrap=$('dbKpiRows'); if(!wrap) return;
+    if(wrap.children.length>=6) return;
+    wrap.appendChild(kpiRow(null));
+    previewBuilder();
+    const inp=wrap.lastChild && wrap.lastChild.querySelector('.db-kpi-name'); if(inp) inp.focus();
+  }
+  function builderData(){
+    const val=id=>{ const el=$(id); return el?String(el.value||'').trim():''; };
+    const name=val('dbName')||'Custom Dashboard';
+    const area=val('dbArea')||'Custom';
+    const desc=val('dbDesc')||'Custom dashboard designed in Kraubex AI.';
+    const source=val('dbSource')||'Connected data sources';
+    const freq=val('dbFreq')||'Monthly';
+    const owner=val('dbOwner')||'Dashboard owner';
+    const rows=Array.prototype.slice.call(document.querySelectorAll('#dbKpiRows .db-kpi-row'));
+    let kpis=rows.map(function(r){
+      return [cleanKpi(r.querySelector('.db-kpi-name').value), cleanKpi(r.querySelector('.db-kpi-val').value)||'–', cleanKpi(r.querySelector('.db-kpi-tgt').value)||'–'];
+    }).filter(function(k){return k[0];});
+    if(!kpis.length) kpis=[['KPI 1','–','–']];
+    const kpiStr=kpis.map(function(k){return k[0]+':'+k[1]+':'+k[2];}).join('|');
+    let vals=(val('dbSeries')||'').split(',').map(function(x){return parseFloat(x);}).filter(function(x){return !isNaN(x);}).slice(0,6);
+    while(vals.length<6) vals.push(vals.length?vals[vals.length-1]:0);
+    const label=val('dbChartLabel')||'KPI trend';
+    const type=val('dbChartType')==='bars'?'bars':'line';
+    return [area, name, desc, source, freq, owner, kpiStr, label+'|'+vals.join(','), type];
+  }
+  function previewBuilder(){
+    const box=$('dashBuilderOverlay'); if(!box || !box.classList.contains('show')) return;
+    const d=builderData();
+    const mt=$('dashBuilderModal'); if(mt) mt.style.setProperty('--c','var(--headline)');
+    const t=$('dbPrevTitle'); if(t) t.textContent=d[1];
+    const kp=$('dbPrevKpis');
+    if(kp) kp.innerHTML=K(d).map(function(k){return '<div><span>'+esc(k[0])+'</span><strong>'+esc(k[1])+'</strong><em>Target: '+esc(k[2])+'</em></div>';}).join('');
+    const ch=$('dbPrevChart'); if(ch) ch.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Dashboard preview">'+chart(d)+'</svg>';
+  }
+  function openBuilder(){
+    const base=customDash || ['Procurement','My Procurement Dashboard','My key procurement KPIs, trends and owners.','ERP, contracts and supplier data','Monthly','Procurement lead','On-time delivery:91%:95%|Spend under contract:74%:85%|Supplier risk exposure:€2.1M:€1.5M','On-time delivery, %|88,89,90,92,91,91','line'];
+    if($('dbName')) $('dbName').value=base[1]||'';
+    if($('dbArea')) $('dbArea').value=base[0]||'';
+    if($('dbDesc')) $('dbDesc').value=base[2]||'';
+    if($('dbSource')) $('dbSource').value=base[3]||'';
+    if($('dbFreq')) $('dbFreq').value=base[4]||'Monthly';
+    if($('dbOwner')) $('dbOwner').value=base[5]||'';
+    const parts=String(base[7]||'|').split('|');
+    if($('dbChartLabel')) $('dbChartLabel').value=parts[0]||'KPI trend';
+    if($('dbSeries')) $('dbSeries').value=parts[1]||'88,89,90,92,91,91';
+    if($('dbChartType')) $('dbChartType').value=base[8]==='bars'?'bars':'line';
+    const wrap=$('dbKpiRows');
+    if(wrap){ wrap.innerHTML=''; K(base).forEach(function(k){ wrap.appendChild(kpiRow(k)); }); }
+    const pp=$('dbPromptPanel'); if(pp) pp.hidden=true;
+    const st=$('dbStatus'); if(st) st.textContent='';
+    const ov=$('dashBuilderOverlay'); if(ov) ov.classList.add('show');
+    document.body.style.overflow='hidden';
+    previewBuilder();
+    const nm=$('dbName'); if(nm) nm.focus();
+  }
+  function closeBuilder(){
+    const ov=$('dashBuilderOverlay'); if(ov) ov.classList.remove('show');
+    document.body.style.overflow='';
+    const lastCustom=document.querySelector('.d-card-add');
+    if(lastCustom) lastCustom.focus();
+  }
+  function saveCustom(){
+    const d=builderData();
+    customDash=d;
+    try{ window.localStorage.setItem('kx_custom_dashboard', JSON.stringify(d)); }catch(e){}
+    closeBuilder();
+    const body=document.getElementById('secBody-ai-workforce');
+    if(body){ render(body); }
+  }
+  function builderPrompt(){
+    const d=builderData();
+    const p='Build the \u201c'+d[1]+'\u201d dashboard from my connected data. Track: '+K(d).map(function(k){return k[0];}).join(', ')+'. Show the data source ('+d[3]+'), reporting frequency ('+d[4].toLowerCase()+'), target and accountable owner ('+d[5]+') for each KPI, and flag anything that needs my approval.';
+    const ta=$('dbPromptText'); if(ta) ta.value=p;
+    const pp=$('dbPromptPanel'); if(pp) pp.hidden=false;
+    if(ta) ta.focus();
+  }
+  async function copyBuilderPrompt(){
+    const ta=$('dbPromptText'); if(!ta) return;
+    const st=$('dbStatus');
+    try{ await navigator.clipboard.writeText(ta.value); if(st) st.textContent='Prompt copied'; }
+    catch(_){ ta.select(); if(st) st.textContent='Press Ctrl+C to copy the selected prompt'; }
+  }
+  function downloadBuilderCSV(){
+    const d=builderData();
+    const q=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+    const csv=['KPI,Current,Target,Data source,Frequency,Owner',...K(d).map(k=>[...k,d[3],d[4],d[5]].map(q).join(',')),'','Month,'+q(d[7].split('|')[0]),...S(d).map((x,i)=>MO[i]+','+x)].join('\n');
+    try{
+      const name=(d[1]||'custom-dashboard').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-sample-data.csv';
+      const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+      const a=document.createElement('a'); a.href=url; a.download=name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+      const st=$('dbStatus'); if(st) st.textContent='Saved '+name;
+    }catch(e){ const st=$('dbStatus'); if(st) st.textContent='Could not save the file here.'; }
+  }
+  const builderBox=document.getElementById('dashBuilderOverlay');
+  if(builderBox){
+    builderBox.addEventListener('input', previewBuilder);
+    builderBox.addEventListener('change', previewBuilder);
+  }
   document.addEventListener('keydown', e=>{
+    if(e.key!=='Escape') return;
     const ov=document.getElementById('dashOverlay');
-    if(e.key==='Escape' && ov && ov.classList.contains('show')) close();
+    if(ov && ov.classList.contains('show')) close();
+    const bv=document.getElementById('dashBuilderOverlay');
+    if(bv && bv.classList.contains('show')) closeBuilder();
   });
-  return {render, open, close, togglePrompt, copyPrompt, share, downloadCSV};
+  return {render, open, close, togglePrompt, copyPrompt, share, downloadCSV, openBuilder, closeBuilder, addKpiRow, saveCustom, builderPrompt, copyBuilderPrompt, downloadBuilderCSV};
 })();
 window.KX_DASHBOARDS = KX_DASHBOARDS;
 
