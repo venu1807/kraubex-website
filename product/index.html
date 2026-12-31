@@ -538,7 +538,28 @@
   .ch-prompt[hidden]{display:none;}
   .ch-prompt label{color:var(--text-muted); font-size:13px;}
   #chPromptText{width:100%; font:inherit; font-size:13.5px; color:var(--subhead); background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px; resize:vertical;}
-  @media (max-width:520px){ .ch-mh{flex-direction:column;} }
+  .ch-card-add{border-style:dashed; border-top:3px dashed var(--border); background:transparent;}
+  .ch-card-add:hover{border-color:var(--headline); border-top-color:var(--headline);}
+  .ch-card-add svg{color:var(--headline);}
+  .chb-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px;}
+  .chb-form{display:flex; flex-direction:column; gap:8px; min-width:0;}
+  .chb-form label{font-size:12px; font-weight:600; color:var(--subhead); display:flex; flex-direction:column; gap:4px;}
+  .chb-form input,.chb-form select,.chb-form textarea{padding:7px 9px; border:1px solid var(--border); border-radius:7px; font:inherit; font-size:13px; background:var(--bg); color:var(--subhead); width:100%;}
+  .chb-row{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .chb-hint{font-size:11.5px; color:var(--text-muted); margin:0;}
+  .chb-preview{background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px; min-width:0; display:flex; flex-direction:column; gap:8px;}
+  .chb-preview-head{display:flex; justify-content:space-between; gap:8px; align-items:baseline; color:var(--headline);}
+  .chb-preview-head b{font-size:14px;}
+  .chb-preview-head span{font-size:11px; color:var(--text-muted);}
+  .ch-preview-chart{border:1px solid var(--border); border-radius:10px; background:var(--card); color:var(--headline); overflow:auto;}
+  .ch-preview-chart svg{display:block; width:100%;}
+  .chb-kicker{color:var(--headline); font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:12px;}
+  #chbTable{width:100%; min-width:0; border-collapse:collapse; font-size:12px; background:transparent; border-radius:0; margin:0;}
+  #chbTable caption{text-align:left; color:var(--text-muted); padding-bottom:4px; font-size:11px;}
+  #chbTable td{padding:4px 6px; border-bottom:1px solid var(--border); text-align:left;}
+  #chbTable td+td{text-align:right;}
+  @media (max-width:760px){ .chb-grid{grid-template-columns:1fr;} }
+  @media (max-width:520px){ .ch-mh{flex-direction:column;} .chb-row{grid-template-columns:1fr;} }
   .d-head h2{font-size:18px; font-weight:700; color:var(--headline); margin:0 0 2px;}
   .d-head p{font-size:13px; color:var(--text-muted); margin:0 0 14px; max-width:none;}
   .d-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(320px,1fr)); gap:14px;}
@@ -1653,6 +1674,50 @@
   </div>
 </div>
 
+<div class="ch-overlay" id="chartBuilderOverlay" onclick="if(event.target===this) KX_CHARTS.closeBuilder()">
+  <div class="ch-modal" id="chartBuilderModal" role="dialog" aria-modal="true" aria-labelledby="chbHeading">
+    <div class="ch-mh">
+      <div>
+        <small class="chb-kicker">Custom chart</small>
+        <h2 id="chbHeading">Design your own chart</h2>
+        <p>Pick a chart type, add your own labels and values, preview it live, then save it to your Charts grid.</p>
+      </div>
+      <button class="wf-close" onclick="KX_CHARTS.closeBuilder()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="chb-grid">
+      <div class="chb-form">
+        <label>Chart title<input id="chbTitle" type="text" value="My custom chart"></label>
+        <label>Question it answers<input id="chbQuestion" type="text" value="What do I want to know?"></label>
+        <div class="chb-row">
+          <label>Topic<select id="chbCat"><option>Spend</option><option>Suppliers</option><option>Savings</option><option>Contracts</option><option>Procure to pay</option><option>Risk and ESG</option></select></label>
+          <label>Chart type<select id="chbType"><option value="bars">Bars</option><option value="pareto">Pareto</option><option value="line">Line</option><option value="donut">Donut</option><option value="gauge">Gauge</option><option value="radar">Radar</option><option value="tree">Treemap</option><option value="heat">Heatmap</option><option value="dots">Scatter</option><option value="wf">Waterfall</option><option value="rows">Rows</option><option value="tl">Timeline</option><option value="matrix">Matrix</option><option value="map">Map</option></select></label>
+        </div>
+        <label>Unit / axis label<input id="chbUnit" type="text" value="OTIF, %"></label>
+        <label>Data<textarea id="chbData" rows="2"></textarea></label>
+        <p class="chb-hint" id="chbHint"></p>
+      </div>
+      <div class="chb-preview">
+        <div class="chb-preview-head"><b id="chbPrevTitle">My custom chart</b><span id="chbPrevMeta"></span></div>
+        <div class="ch-preview-chart" id="chbPreview"></div>
+        <table id="chbTable"></table>
+      </div>
+    </div>
+    <div class="ch-actions">
+      <button class="btn btn-primary" onclick="KX_CHARTS.saveCustom()">Save chart</button>
+      <button class="btn btn-ghost" onclick="KX_CHARTS.builderPrompt()">Use prompt</button>
+      <button class="btn btn-ghost" onclick="KX_CHARTS.downloadBuilderCSV()">Download CSV</button>
+    </div>
+    <p class="ch-status" id="chbStatus" role="status"></p>
+    <div class="ch-prompt" id="chbPromptPanel" hidden>
+      <label for="chbPromptText">Prompt for your Kraubex AI agents. Edit it, then paste it into Agent Tasks or Chat.</label>
+      <textarea id="chbPromptText" rows="3"></textarea>
+      <button class="btn btn-primary" onclick="KX_CHARTS.copyBuilderPrompt()">Copy prompt</button>
+    </div>
+  </div>
+</div>
+
 <div class="d-overlay" id="dashOverlay" onclick="if(event.target===this) KX_DASHBOARDS.close()">
   <div class="d-modal" id="dashModal" role="dialog" aria-modal="true" aria-labelledby="dashTitle">
     <div class="d-mh">
@@ -2674,6 +2739,10 @@ const KX_CHARTS = (function(){
     ['Risk and ESG','Supplier map','Where your suppliers are','map','Germany:50:30:12,Poland:64:24:7,Italy:52:56:5,Turkey:78:60:3,China:92:44:9,Spain:32:66:4','Suppliers'],
     ['Risk and ESG','Scope 3 hotspots','Emission hotspots by category','bars','Steel:420,Freight:260,Packaging:150,Chemicals:90,IT:40','tCO2e'],
     ['Risk and ESG','ESG evidence','Claims backed by evidence','rows','Certified:62,Self-declared:24,No evidence:14','% of claims']];
+  let customChart=null;
+  try{ const raw=window.localStorage.getItem('kx_custom_chart'); if(raw) customChart=JSON.parse(raw); }catch(e){}
+  function list(){ return customChart ? T.concat([customChart]) : T; }
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const v=[.9,.62,.45,.33,.24,.17,.12,.08],f='fill="currentColor"',N='vector-effect="non-scaling-stroke"',L=`fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${N}`,F=`fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1" ${N}`,GR=`<path ${F} d="M4 16H116M4 32H116M4 48H116"/>`,TX=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--subhead)">${t}</text>`;
   const R={
     bars:()=>GR+[.5,.8,.35,.9,.6,.7].map((h,i)=>`<rect ${f} x="${8+i*18}" y="${58-h*48}" width="9" height="${h*48}" rx="2.5" opacity="${i==3?1:.55}"/>`).join(''),
@@ -2749,12 +2818,18 @@ const KX_CHARTS = (function(){
           ${cats.map(c=>`<button class="ch-chip" aria-pressed="${c===on}" data-c="${c}" ${c==='All'?'':`style="--c:var(--ch-${CATS[c]})"`} onclick="KX_CHARTS.filter('${c}')">${c==='All'?'':'<i></i>'}${c}</button>`).join('')}
         </div>
         <div class="ch-grid" id="chGrid">
-          ${T.map((t,i)=>`<button class="ch-card" data-i="${i}" data-c="${t[0]}" style="${(on==='All'||t[0]===on)?'':'display:none; '}--c:var(--ch-${CATS[t[0]]})" onclick="KX_CHARTS.open(${i})">
-            <span class="ch-cat">${t[0]} · ${DEPTS[t[0]]}</span>
+          ${list().map((t,i)=>`<button class="ch-card" data-i="${i}" data-c="${t[0]}" style="${(on==='All'||t[0]===on)?'':'display:none; '}--c:var(--ch-${CATS[t[0]]})" onclick="KX_CHARTS.open(${i})">
+            <span class="ch-cat">${esc(t[0])} · ${DEPTS[t[0]]}</span>
             <svg viewBox="0 0 120 64" aria-hidden="true">${R[t[3]]()}</svg>
-            <b>${t[1]}</b>
-            <span class="ch-q">${t[2]}</span>
+            <b>${esc(t[1])}</b>
+            <span class="ch-q">${esc(t[2])}</span>
           </button>`).join('')}
+          <button class="ch-card ch-card-add" type="button" onclick="KX_CHARTS.openBuilder()">
+            <span class="ch-cat">Custom</span>
+            <svg viewBox="0 0 120 64" aria-hidden="true"><rect x="18" y="10" width="84" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M60 26v14M53 33h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <b>Design custom chart</b>
+            <span class="ch-q">Choose a chart type, add your own labels and values, preview and save it.</span>
+          </button>
         </div>
       </div>`;
   }
@@ -2762,11 +2837,12 @@ const KX_CHARTS = (function(){
     state.cat=c;
     document.querySelectorAll('.ch-chip').forEach(b=>b.setAttribute('aria-pressed', b.dataset.c===c));
     document.querySelectorAll('#chGrid .ch-card').forEach(card=>{
+      if(card.classList.contains('ch-card-add')){ card.style.display=''; return; }
       card.style.display=(c==='All'||card.dataset.c===c)?'':'none';
     });
   }
   function open(i){
-    const t=T[i]; if(!t) return;
+    const t=list()[i]; if(!t) return;
     state.idx=i; state.zi=0;
     const p=P(t[4]), unit=t[5]||'', sf=/%/.test(unit)?'%':'';
     const modal=$('chartModal');
@@ -2812,7 +2888,7 @@ const KX_CHARTS = (function(){
     catch(_){ pt.select(); setStatus('Press Ctrl+C to copy the selected prompt'); }
   }
   async function share(){
-    const t=T[state.idx]; if(!t) return;
+    const t=list()[state.idx]; if(!t) return;
     const url=location.href.split('#')[0];
     const d={title:'Kraubex AI: '+t[1], text:t[1]+': '+t[2]+' Sample chart template from Kraubex AI.', url};
     try{
@@ -2825,13 +2901,13 @@ const KX_CHARTS = (function(){
     }
   }
   function downloadCSV(){
-    const t=T[state.idx]; if(!t) return;
+    const t=list()[state.idx]; if(!t) return;
     const name=slug(t[1])+'-sample-data.csv';
     const ok=downloadFile(name, new Blob([csv(t)], {type:'text/csv;charset=utf-8'}));
     setStatus(ok ? 'Saved '+name : 'Could not save the file here.');
   }
   async function downloadPNG(){
-    const t=T[state.idx]; if(!t) return;
+    const t=list()[state.idx]; if(!t) return;
     try{
       const chart=$('chChart');
       const cs=getComputedStyle(chart);
@@ -2854,11 +2930,119 @@ const KX_CHARTS = (function(){
       setStatus(ok ? 'Saved '+name : 'Could not save the file here.');
     }catch(_){ setStatus('Could not create the image here.'); }
   }
+  /* ---- Custom chart builder ---- */
+  const TYPES_INFO = {
+    bars:{data:'Supplier A:96,Supplier B:91,Supplier C:84,Supplier D:78', unit:'OTIF, %', hint:'Label:Value pairs, comma separated.'},
+    pareto:{data:'Top 10:55,Next 40:25,Next 150:15,Tail 600:5', unit:'% of spend', hint:'Label:Value pairs.'},
+    line:{data:'Jan:1.8,Feb:1.9,Mar:1.85,Apr:2.0,May:2.1,Jun:2.25', unit:'Spend, €M', hint:'Label:Value pairs.'},
+    donut:{data:'On contract:68,Off contract:32', unit:'%', hint:'Label:Value pairs.'},
+    gauge:{data:'Spend under contract:74', unit:'%', hint:'One Label:Value pair (0–100).'},
+    radar:{data:'Quality:88,Delivery:76,Price:70,Service:82,Risk:64,ESG:58', unit:'Score, 0 to 100', hint:'Label:Value pairs (values 0–100).'},
+    tree:{data:'Raw materials:38,Packaging:22,Logistics:16,IT:11,Services:8,MRO:5', unit:'% of spend', hint:'Label:Value pairs.'},
+    heat:{data:'', unit:'Plant A,Plant B,HQ|Steel,Plastics,Packaging,Electronics,Freight,IT', hint:'Rows comma list | Columns comma list (cells auto-generated).'},
+    dots:{data:'A:14:2,B:21:4,C:9:1,D:30:8,E:18:3', unit:'Average lead time (days)|Spread (days)', hint:'Name:X:Y triples; Unit = X axis|Y axis.'},
+    wf:{data:'Baseline:100,Negotiation:-6,Bundling:-4,Spec change:-3,Price rises:2', unit:'Spend index', hint:'Label:Value pairs (baseline first, then +/- changes).'},
+    rows:{data:'Supplier A:92,Supplier B:85,Supplier C:71,Supplier D:64', unit:'% paid on terms', hint:'Label:Value pairs.'},
+    tl:{data:'Contract A:12,Contract B:28,Contract C:41,Contract D:63', unit:'Days until renewal', hint:'Label:Value pairs.'},
+    matrix:{data:'Steel:80:85,Packaging:25:70,MRO:20:20,Chips:85:30', unit:'Supply risk|Profit impact', hint:'Name:X:Y triples; Unit = X axis|Y axis.'},
+    map:{data:'Germany:50:30:12,Poland:64:24:7,Italy:52:56:5,China:92:44:9', unit:'Suppliers', hint:'Name:X:Y:Size entries (X/Y 0–100, size = bubble weight).'}
+  };
+  const cleanChart=s=>String(s||'').replace(/[<>]/g,'').trim();
+  function builderChart(){
+    const val=id=>{ const el=$(id); return el?String(el.value||'').trim():''; };
+    const title=cleanChart(val('chbTitle'))||'Custom chart';
+    const question=cleanChart(val('chbQuestion'))||'What do I want to know?';
+    const cat=CATS[val('chbCat')]?val('chbCat'):'Spend';
+    const type=TYPES_INFO[val('chbType')]?val('chbType'):'bars';
+    const data=cleanChart(val('chbData'));
+    const unit=cleanChart(val('chbUnit'))||'Value';
+    return [cat, title, question, type, data, unit];
+  }
+  function previewBuilder(){
+    const box=$('chartBuilderOverlay'); if(!box || !box.classList.contains('show')) return;
+    const t=builderChart();
+    const p=P(t[4]), unit=t[5], sf=/%/.test(unit)?'%':'';
+    const modal=$('chartBuilderModal'); if(modal) modal.style.setProperty('--c',`var(--ch-${CATS[t[0]]})`);
+    const pt=$('chbPrevTitle'); if(pt) pt.textContent=t[1];
+    const pm=$('chbPrevMeta'); if(pm) pm.textContent=t[0]+' · '+t[3];
+    const prev=$('chbPreview'); if(prev) prev.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart preview">${M[t[3]](p,unit,sf)}</svg>`;
+    const tb=$('chbTable');
+    if(tb) tb.innerHTML=(p.length&&t[3]!=='heat')
+      ? `<caption>${esc(unit.replace('|',' and '))}</caption>`+p.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a.slice(1).join(' / '))}</td></tr>`).join('')
+      : `<caption>${esc(unit.replace('|',' by ').replace(/,/g,', '))}</caption>`;
+    const hint=$('chbHint'); const info=TYPES_INFO[t[3]]; if(hint && info) hint.textContent=info.hint;
+    const dataEl=$('chbData'); if(dataEl) dataEl.disabled=(t[3]==='heat');
+  }
+  function openBuilder(){
+    const base=customChart || ['Spend','Spend by supplier','Which suppliers account for most spend?','bars','Supplier A:420,Supplier B:310,Supplier C:240,Supplier D:160','Spend, €k'];
+    const type=TYPES_INFO[base[3]]?base[3]:'bars';
+    if($('chbTitle')) $('chbTitle').value=base[1]||'';
+    if($('chbQuestion')) $('chbQuestion').value=base[2]||'';
+    if($('chbCat')) $('chbCat').value=base[0]||'Spend';
+    if($('chbType')) $('chbType').value=type;
+    if($('chbUnit')) $('chbUnit').value=base[5]||'';
+    if($('chbData')) $('chbData').value=base[4]||'';
+    const pp=$('chbPromptPanel'); if(pp) pp.hidden=true;
+    const st=$('chbStatus'); if(st) st.textContent='';
+    const ov=$('chartBuilderOverlay'); if(ov) ov.classList.add('show');
+    document.body.style.overflow='hidden';
+    previewBuilder();
+    const tt=$('chbTitle'); if(tt) tt.focus();
+  }
+  function closeBuilder(){
+    const ov=$('chartBuilderOverlay'); if(ov) ov.classList.remove('show');
+    document.body.style.overflow='';
+    const add=document.querySelector('.ch-card-add'); if(add) add.focus();
+  }
+  function typeChanged(){
+    const sel=$('chbType'); if(!sel) return;
+    const info=TYPES_INFO[sel.value];
+    if(info){
+      if($('chbData')) $('chbData').value=info.data;
+      if($('chbUnit')) $('chbUnit').value=info.unit;
+    }
+    previewBuilder();
+  }
+  function saveCustom(){
+    const t=builderChart();
+    customChart=t;
+    try{ window.localStorage.setItem('kx_custom_chart', JSON.stringify(t)); }catch(e){}
+    closeBuilder();
+    const body=document.getElementById('secBody-ai-workforce');
+    if(body) render(body);
+  }
+  function builderPrompt(){
+    const t=builderChart();
+    const prompt=`Build a "${t[1]}" chart from my connected data to answer: ${t[2]}? Show the data sources used and flag anything that needs my approval.`;
+    const ta=$('chbPromptText'); if(ta) ta.value=prompt;
+    const pp=$('chbPromptPanel'); if(pp) pp.hidden=false;
+    if(ta) ta.focus();
+  }
+  async function copyBuilderPrompt(){
+    const ta=$('chbPromptText'); if(!ta) return;
+    const st=$('chbStatus');
+    try{ await navigator.clipboard.writeText(ta.value); if(st) st.textContent='Prompt copied'; }
+    catch(_){ ta.select(); if(st) st.textContent='Press Ctrl+C to copy the selected prompt'; }
+  }
+  function downloadBuilderCSV(){
+    const t=builderChart();
+    const name=slug(t[1])+'-sample-data.csv';
+    const ok=downloadFile(name, new Blob([csv(t)], {type:'text/csv;charset=utf-8'}));
+    const st=$('chbStatus'); if(st) st.textContent=ok ? 'Saved '+name : 'Could not save the file here.';
+  }
+  const cbBox=document.getElementById('chartBuilderOverlay');
+  if(cbBox){
+    cbBox.addEventListener('input', previewBuilder);
+    cbBox.addEventListener('change', function(e){ if(e.target && e.target.id==='chbType'){ typeChanged(); } else { previewBuilder(); } });
+  }
   document.addEventListener('keydown', e=>{
+    if(e.key!=='Escape') return;
     const ov=document.getElementById('chartOverlay');
-    if(e.key==='Escape' && ov && ov.classList.contains('show')) close();
+    if(ov && ov.classList.contains('show')) close();
+    const bv=document.getElementById('chartBuilderOverlay');
+    if(bv && bv.classList.contains('show')) closeBuilder();
   });
-  return {render, filter, open, close, zoom, togglePrompt, copyPrompt, share, downloadCSV, downloadPNG};
+  return {render, filter, open, close, zoom, togglePrompt, copyPrompt, share, downloadCSV, downloadPNG, openBuilder, closeBuilder, saveCustom, builderPrompt, copyBuilderPrompt, downloadBuilderCSV};
 })();
 window.KX_CHARTS = KX_CHARTS;
 function renderChartsBody(body){
